@@ -69,6 +69,20 @@ nav{height:68px;display:flex;align-items:center;justify-content:space-between}.l
 <footer><div class="wrap">© <span id="year"></span> YANX STORE · WhatsApp Admin: <a class="wa" href="https://wa.me/6285196322613">6285196322613</a></div></footer>
 
 <script>
+// Klik nominal pada daftar harga Joki Kontak diarahkan ke form, bukan langsung ke WhatsApp.
+document.querySelectorAll('.joki-template + .price-list a').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    const menu = link.querySelector('span')?.textContent.trim() || '';
+    const price = link.querySelector('b')?.textContent.trim() || '';
+    const select = document.getElementById('jokiMenu');
+    const form = document.getElementById('jokiForm');
+    if (!select || !form) return;
+    const option = Array.from(select.options).find((item) => item.value === menu + '|' + price);
+    if (option) select.value = option.value;
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+});
 document.getElementById('jokiForm')?.addEventListener('submit', (event) => {
   event.preventDefault();
   const selected = document.getElementById('jokiMenu').value;
