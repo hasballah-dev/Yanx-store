@@ -30,6 +30,15 @@ nav{height:68px;display:flex;align-items:center;justify-content:space-between}.l
 .logo-art img{max-width:90%;max-height:145px;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 0 12px #16c8ff55)}
 .wa-art img{width:112px;height:112px;max-height:112px;filter:drop-shadow(0 0 18px #25d36688)}
 .category-label{min-height:52px}
+
+.order-modal{display:none;position:fixed;inset:0;z-index:30;background:#020713df;align-items:center;justify-content:center;padding:18px}
+.order-modal.show{display:flex}
+.order-box{position:relative;width:min(460px,100%);padding:24px;background:linear-gradient(155deg,#101f40,#071126);border:1px solid #16c8ff;border-radius:18px;box-shadow:0 0 35px #16c8ff33}
+.order-box h2{margin:9px 0}.order-close{position:absolute;right:14px;top:10px;background:transparent;border:0;color:white;font-size:30px;cursor:pointer}
+.order-field{display:block;margin:14px 0;color:var(--cyan);font-weight:800;font-size:14px}
+.order-field input{display:block;width:100%;margin-top:7px;padding:14px;border-radius:10px;border:1px solid #28558a;background:#050d20;color:white;font:inherit;outline:none}
+.order-field input:focus{border-color:var(--blue);box-shadow:0 0 0 2px #16c8ff22}
+.order-submit{width:100%;margin-top:10px;border:0}
 </style>
 </style></head>
 <body>
@@ -42,29 +51,64 @@ nav{height:68px;display:flex;align-items:center;justify-content:space-between}.l
 <footer><div class="wrap">© <span id="year"></span> YANX STORE · WhatsApp Admin: <a class="wa" href="https://wa.me/6285196322613">6285196322613</a></div></footer>
 
 <script>
-document.querySelectorAll('.topup .price-item a').forEach(link=>{
-  link.addEventListener('click',function(event){
+let selectedOrder = null;
+const modal = document.getElementById('orderModal');
+const fields = document.getElementById('playerFields');
+const orderProduct = document.getElementById('orderProduct');
+const closeOrder = () => { modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); };
+document.querySelectorAll('.topup .price-item a').forEach(link => {
+  link.addEventListener('click', event => {
     event.preventDefault();
-    const group=this.closest('.topup');
-    const game=group.dataset.game;
-    const item=this.querySelector('span')?.textContent?.trim()||'';
-    const price=this.querySelector('b')?.textContent?.trim()||'';
-    let userId='';
-    let zoneId='';
-    if(game==='Mobile Legends'){
-      userId=prompt('Masukkan User ID Mobile Legends:');
-      if(userId===null||!userId.trim()) return alert('User ID wajib diisi.');
-      zoneId=prompt('Masukkan Zone ID Mobile Legends:');
-      if(zoneId===null||!zoneId.trim()) return alert('Zone ID wajib diisi.');
-    }else{
-      const label=game==='PUBG Mobile'?'Character ID PUBG Mobile':game==='Honor of Kings'?'Player ID Honor of Kings':'Player ID Free Fire';
-      userId=prompt('Masukkan '+label+':');
-      if(userId===null||!userId.trim()) return alert('ID akun wajib diisi.');
-    }
-    const message='Halo YANX STORE, saya ingin top up '+game+'.\\nProduk: '+item+'\\nHarga: '+price+'\\n'+(game==='Mobile Legends'?'User ID: '+userId+'\\nZone ID: '+zoneId:'ID Akun: '+userId);
-    window.open('https://wa.me/6285196322613?text='+encodeURIComponent(message),'_blank');
+    const group = link.closest('.topup');
+    selectedOrder = {
+      game: group.dataset.game,
+      item: link.querySelector('span')?.textContent.trim() || '',
+      price: link.querySelector('b')?.textContent.trim() || ''
+    };
+    orderProduct.textContent = selectedOrder.game + ' · ' + selectedOrder.item + ' · ' + selectedOrder.price;
+    fields.innerHTML = '';
+    const inputs = selectedOrder.game === 'Mobile Legends'
+      ? [['userId','User ID Mobile Legends','Masukkan User ID'],['zoneId','Zone ID Mobile Legends','Masukkan Zone ID']]
+      : [[ 'playerId',
+          selectedOrder.game === 'PUBG Mobile' ? 'Character ID PUBG Mobile' : 'Player ID ' + selectedOrder.game,
+          'Masukkan ID pemain' ]];
+    inputs.forEach(([name,label,placeholder]) => {
+      const wrap = document.createElement('label');
+      wrap.className = 'order-field';
+      wrap.textContent = label;
+      const input = document.createElement('input');
+      input.type = 'text'; input.name = name; input.placeholder = placeholder;
+      input.required = true; input.autocomplete = 'off';
+      input.inputMode = 'numeric';
+      wrap.appendChild(input); fields.appendChild(wrap);
+    });
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden','false');
+    fields.querySelector('input')?.focus();
   });
 });
+document.getElementById('orderForm').addEventListener('submit', event => {
+  event.preventDefault();
+  if (!selectedOrder) return;
+  const data = new FormData(event.currentTarget);
+  const lines = [
+    'Halo YANX STORE, saya ingin memesan top up.',
+    'Game: ' + selectedOrder.game,
+    'Produk: ' + selectedOrder.item,
+    'Harga: ' + selectedOrder.price
+  ];
+  if (selectedOrder.game === 'Mobile Legends') {
+    lines.push('User ID: ' + data.get('userId'));
+    lines.push('Zone ID: ' + data.get('zoneId'));
+  } else {
+    lines.push((selectedOrder.game === 'PUBG Mobile' ? 'Character ID: ' : 'Player ID: ') + data.get('playerId'));
+  }
+  lines.push('Mohon kirim instruksi pembayaran.');
+  window.open('https://wa.me/6285196322613?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+  closeOrder();
+});
+document.getElementById('closeOrder').addEventListener('click', closeOrder);
+modal.addEventListener('click', event => { if (event.target === modal) closeOrder(); });
 </script>
 <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
 </body></html>
