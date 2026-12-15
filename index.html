@@ -78,15 +78,12 @@ document.getElementById('jokiForm')?.addEventListener('submit', (event) => {
   const buyerPhone = document.getElementById('jokiPhone').value.trim();
   if (!buyerName || !buyerPhone) { alert('Isi nama dan nomor WhatsApp pembeli terlebih dahulu.'); return; }
   const message = 'Halo Admin YANX STORE, saya ingin membeli Joki Kontak.\n\n' +
-    '📋 FORMAT PESANAN JOKI KONTAK YANX STORE\n' +
-    'Nama Pembeli: ' + buyerName + '\n' +
-    'Nomor WhatsApp Pembeli: ' + buyerPhone + '\n' +
     'Menu dibeli: ' + menu + '\n' +
     'Harga: ' + price + '\n\n' +
     '📢𝗦𝗩 𝗕𝗨𝗬𝗘𝗥 𝗙𝗥𝗘𝗦𝗛 𝗬𝗔𝗡𝗫\n\n' +
-    '𝗦𝗩 : Yanx store\n' +
-    '𝗡𝗢𝗠𝗢𝗥 𝗦𝗧𝗢𝗥𝗘 : wa.me/6285196322613\n\n' +
-    '#𝗡𝗔𝗠𝗕𝗔𝗛 𝗩𝗜𝗘𝗪 𝗦𝗪 + 𝗞𝗢𝗡𝗧𝗔𝗞 + 𝗕𝗨𝗬𝗘𝗥 + 𝗦𝗘𝗟𝗘𝗥 + 𝗗𝗟𝗟♻️🔰';
+    '𝗦𝗩 : ' + buyerName + '\n' +
+    '𝗡𝗢𝗠𝗢𝗥 𝗦𝗧𝗢𝗥𝗘 : wa.me/' + buyerPhone.replace(/[^0-9]/g, '') + '\n\n' +
+    '#𝗡𝗔𝗠𝗕𝗔𝗛 𝗩𝗜𝗘𝗪 𝗦𝗪 + 𝗞𝗢𝗡𝗧𝗔𝗞 + 𝗕𝗨𝗬𝗘𝗥 + 𝗦𝗘𝗟𝗘𝗥 + 𝗗𝗟𝗟';
   window.location.href = 'https://wa.me/6285196322613?text=' + encodeURIComponent(message);
 });
 document.querySelectorAll('.topup').forEach(group => {
