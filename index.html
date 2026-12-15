@@ -10,20 +10,37 @@
 nav{height:68px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:22px;font-weight:950;letter-spacing:1px;color:var(--cyan);text-shadow:0 0 18px #16c8ff88}.btn{display:inline-block;border:1px solid #37d9ff66;border-radius:12px;padding:11px 16px;background:linear-gradient(110deg,#0878d1,#10c9ed);color:#00101e;font-weight:900;text-decoration:none;cursor:pointer}
 .hero{margin:24px auto;padding:clamp(28px,6vw,65px);border:1px solid #1c75b5;border-radius:25px;background:linear-gradient(120deg,#0b1c3c,#07101f 65%,#102e52);box-shadow:0 0 40px #008cff22;min-height:280px;display:flex;align-items:center}.hero small{color:var(--cyan);letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(40px,8vw,68px);margin:12px 0;color:white}.hero p{max-width:560px;color:var(--muted);line-height:1.7}.section{padding:20px 0 35px}.section h2{font-size:26px;margin-bottom:6px}.muted{color:var(--muted);line-height:1.6}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}.card{background:linear-gradient(155deg,#101f40,#091226);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 25px #0005;display:flex;flex-direction:column;min-height:205px}.tag{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1px}.card h3{margin:12px 0 8px;font-size:19px}.card p{color:var(--muted);line-height:1.5;font-size:14px;flex:1}.price{color:var(--cyan);font-size:17px;font-weight:900;margin:10px 0 15px}.card .btn{text-align:center}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);margin-top:25px}.wa{color:var(--cyan);text-decoration:none;font-weight:800}
 @media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.grid{grid-template-columns:1fr}.hero{min-height:250px}}
+
+<style>
+.catalog{display:grid;gap:18px;margin-top:20px}.price-group{background:linear-gradient(155deg,#101f40,#091226);border:1px solid var(--line);border-radius:18px;padding:18px;overflow:hidden}.price-group h3{margin:0 0 12px;color:var(--cyan)}.price-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.price-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px;background:#071126;border:1px solid #17366b;border-radius:10px;font-size:14px}.price-item b{color:var(--cyan);white-space:nowrap}.price-item a{color:inherit;text-decoration:none;display:flex;justify-content:space-between;gap:8px;width:100%}.price-item a:active{opacity:.7}.free{color:#75ffb0!important}
+@media(max-width:480px){.price-list{grid-template-columns:1fr}.price-group{padding:14px}}
+</style>
 </style></head>
 <body>
 <header><nav class="wrap"><div class="logo">⚡ YANX STORE</div><a class="btn" href="https://wa.me/6285196322613?text=Halo%20YANX%20STORE%2C%20saya%20ingin%20bertanya.">Hubungi Admin</a></nav></header>
 <main class="wrap">
 <section class="hero"><div><small>WELCOME TO YANX STORE</small><h1>LEVEL UP<br>YOUR GAME.</h1><p>Tempat layanan digital dan kebutuhan gaming. Pilih layanan di bawah, lalu tekan tombol pesan untuk menghubungi admin melalui WhatsApp.</p><a class="btn" href="#layanan">LIHAT LAYANAN ↓</a></div></section>
-<section class="section" id="layanan"><h2>Layanan YANX STORE</h2><p class="muted">Harga dan ketersediaan dikonfirmasi langsung oleh admin sebelum pembayaran.</p>
-<div class="grid">
-<article class="card"><span class="tag">TOP UP GAME</span><h3>Top Up Free Fire</h3><p>Pilih jumlah diamond yang kamu butuhkan. Tanyakan pilihan dan harga terbaru kepada admin.</p><div class="price">Tanya harga</div><a class="btn" href="https://wa.me/6285196322613?text=Halo%20YANX%20STORE%2C%20saya%20ingin%20top%20up%20Free%20Fire.">Pesan via WhatsApp</a></article>
-<article class="card"><span class="tag">TOP UP GAME</span><h3>Top Up Mobile Legends</h3><p>Top up diamond Mobile Legends. Detail jumlah dan harga dikonfirmasi admin.</p><div class="price">Tanya harga</div><a class="btn" href="https://wa.me/6285196322613?text=Halo%20YANX%20STORE%2C%20saya%20ingin%20top%20up%20Mobile%20Legends.">Pesan via WhatsApp</a></article>
-<article class="card"><span class="tag">TOP UP GAME</span><h3>Top Up PUBG Mobile</h3><p>Tanyakan pilihan UC dan harga yang tersedia sebelum memesan.</p><div class="price">Tanya harga</div><a class="btn" href="https://wa.me/6285196322613?text=Halo%20YANX%20STORE%2C%20saya%20ingin%20top%20up%20PUBG%20Mobile.">Pesan via WhatsApp</a></article>
-<article class="card"><span class="tag">LAYANAN WHATSAPP</span><h3>Joki Kontak Sukarela</h3><p>Bantuan berbagi atau menyimpan kontak hanya dengan persetujuan sukarela dari pemilik nomor dan pihak terkait.</p><div class="price">Tanya admin</div><a class="btn" href="https://wa.me/6285196322613?text=Halo%20YANX%20STORE%2C%20saya%20ingin%20bertanya%20tentang%20joki%20kontak%20sukarela.">Pesan via WhatsApp</a></article>
-<article class="card"><span class="tag">JASA DIGITAL</span><h3>Jasa Post / Japost</h3><p>Jasa membantu membuat dan membagikan postingan sesuai kesepakatan.</p><div class="price">Tanya harga</div><a class="btn" href="https://wa.me/6285196322613?text=Halo%20YANX%20STORE%2C%20saya%20ingin%20memesan%20jasa%20post%2Fjapost.">Pesan via WhatsApp</a></article>
-<article class="card"><span class="tag">LAYANAN LAINNYA</span><h3>Layanan Digital Lain</h3><p>Punya kebutuhan lain? Hubungi admin untuk menanyakan layanan yang tersedia.</p><div class="price">Tanya admin</div><a class="btn" href="https://wa.me/6285196322613?text=Halo%20YANX%20STORE%2C%20saya%20ingin%20bertanya%20layanan%20lainnya.">Pesan via WhatsApp</a></article>
-</div></section></main>
+<section class="section" id="layanan"><h2>Daftar Harga YANX STORE</h2><p class="muted">Pilih nominal yang diinginkan. Tekan produk untuk memesan melalui WhatsApp admin. Harga dalam rupiah.</p>
+<div class="catalog" id="catalog"></div>
+</section>
+<script>
+const WA='https://wa.me/6285196322613?text=';
+const groups=[
+{title:'🔥 TOP UP FREE FIRE',items:[
+['5 DM','Rp1.000'],['10 DM','Rp2.000'],['12 DM','Rp2.250'],['15 DM','Rp2.500'],['20 DM','Rp3.300'],['25 DM','Rp4.000'],['30 DM','Rp5.000'],['35 DM','Rp5.250'],['40 DM','Rp6.000'],['50 DM','Rp7.500'],['70 DM','Rp9.000'],['80 DM','Rp11.000'],['90 DM','Rp12.000'],['100 DM','Rp13.200'],['140 DM','Rp18.000'],['150 DM','Rp20.000'],['200 DM','Rp26.000'],['250 DM','Rp32.000'],['300 DM','Rp39.000'],['350 DM','Rp44.000'],['400 DM','Rp51.000'],['500 DM','Rp66.000'],['600 DM','Rp75.000'],['700 DM','Rp88.000'],['800 DM','Rp97.000'],['930 DM','Rp115.000'],['1.050 DM','Rp130.000']]},
+{title:'💎 TOP UP MOBILE LEGENDS',items:[
+['5 DM','Rp2.000'],['10 DM','Rp4.000'],['12 DM','Rp5.000'],['14 DM','Rp5.500'],['17 DM','Rp6.250'],['18 DM','Rp6.500'],['19 DM','Rp7.000'],['33 DM','Rp12.000'],['44 DM','Rp14.000'],['66 DM','Rp22.000'],['71 DM','Rp24.000'],['85 DM','Rp26.000'],['144 DM','Rp50.000'],['219 DM','Rp70.000'],['257 DM','Rp82.000'],['355 DM','Rp111.000'],['408 DM','Rp140.000'],['522 DM','Rp172.000'],['750 DM','Rp230.000'],['965 DM','Rp302.000'],['1.050 DM','Rp322.000']]},
+{title:'🎯 TOP UP PUBG MOBILE',items:[
+['30 UC','Rp14.000'],['50 UC','Rp20.000'],['60 UC','Rp22.000'],['120 UC','Rp35.000'],['180 UC','Rp55.000'],['225 UC','Rp65.000'],['300 UC','Rp90.000'],['350 UC','Rp110.000'],['530 UC','Rp165.000'],['1.000 UC','Rp296.000']]},
+{title:'⚔️ TOP UP HONOR OF KINGS',items:[
+['8 Token','Rp3.000'],['23 Token','Rp7.000'],['80 Token','Rp17.000'],['240 Token','Rp50.000'],['400 Token','Rp80.000'],['1.200 Token','Rp230.000'],['2.400 Token','Rp255.000'],['8.000 Token','Konfirmasi harga']]},
+{title:'📱 JOKI KONTAK (SUKARELA)',items:[
+['1 Hari','Rp1.000'],['2 Hari','Rp2.000'],['3 Hari','Rp4.000'],['4 Hari','Rp5.000'],['1 Minggu','Rp15.000'],['Permanen','Rp10.000']]},
+{title:'📢 JASA POST / JAPOST',items:[['Jasa Post / Japost','GRATIS']]}
+];
+document.getElementById('catalog').innerHTML=groups.map(g=>'<section class="price-group"><h3>'+g.title+'</h3><div class="price-list">'+g.items.map(i=>'<div class="price-item"><a href="'+WA+encodeURIComponent('Halo YANX STORE, saya ingin memesan '+i[0]+' dengan harga '+i[1]+'.')+'"><span>'+i[0]+'</span><b class="'+(i[1]==='GRATIS'?'free':'')+'">'+i[1]+'</b></a></div>').join('')+'</div></section>').join('');
+</script>
+</main>
 <footer><div class="wrap">© <span id="year"></span> YANX STORE · WhatsApp Admin: <a class="wa" href="https://wa.me/6285196322613">6285196322613</a></div></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
 </body></html>
