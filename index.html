@@ -990,6 +990,7 @@ japostType?.addEventListener('change', () => {
 });
 document.getElementById('japostForm')?.addEventListener('submit', async (event) => {
   event.preventDefault();
+  const submitButton = event.currentTarget.querySelector('button[type="submit"]');
   const type = japostType.value;
   const rawPhone = document.getElementById('japostPhone').value.trim();
   let digits = rawPhone.replace(/[^0-9]/g, '');
@@ -1000,8 +1001,26 @@ document.getElementById('japostForm')?.addEventListener('submit', async (event) 
     alert('Periksa kembali nomor pembeli/penjual.');
     return;
   }
-  let price = document.getElementById('japostPrice').value.trim().replace(/^rp\.?\s*/i, '').replace(/\s/g, '');
-  if (!price) { alert('Isi harga terlebih dahulu.'); return; }
+  const price = document.getElementById('japostPrice').value.trim().replace(/^rp\.?\s*/i, '').replace(/\s/g, '');
+  const login = document.getElementById('japostLogin').value.trim();
+  const specs = document.getElementById('japostSpecs').value.trim();
+  if (!price || !login || !specs) {
+    alert('Lengkapi harga, login, dan spek/keterangan.');
+    return;
+  }
+  const imageFile = type === 'JUAL AKUN' ? japostImage.files?.[0] : null;
+  if (type === 'JUAL AKUN' && !imageFile) {
+    alert('Pilih gambar akun terlebih dahulu.');
+    return;
+  }
+  if (imageFile && !['image/jpeg','image/png'].includes(imageFile.type)) {
+    alert('Gunakan gambar JPG atau PNG.');
+    return;
+  }
+  if (imageFile && imageFile.size > 2800000) {
+    alert('Ukuran gambar maksimal 2,8 MB agar bisa dikirim.');
+    return;
+  }
   const message = [
     '𝙅𝘼𝙋𝙊𝙎𝙏 𝙔𝘼𝙉𝙓',
     '[𝘽𝙐𝙆𝘼𝙉 𝘼𝙆𝙐𝙉 𝘼𝘿𝙈𝙄𝙉]',
@@ -1009,19 +1028,51 @@ document.getElementById('japostForm')?.addEventListener('submit', async (event) 
     'BELI/JUAL AKUN : ' + type,
     'NOMOR PEMBELI/PENJUAL : wa.me/' + digits,
     'HARGA : Rp' + price,
-    'LOGIN : ' + document.getElementById('japostLogin').value.trim(),
-    'SPEK/KETERANGAN : ' + document.getElementById('japostSpecs').value.trim(),
+    'LOGIN : ' + login,
+    'SPEK/KETERANGAN : ' + specs,
     'MC : YANX Store',
     'NOMOR MC : wa.me/6283140717230',
     '',
     'Note : Hindari penjual yang tidak mau MC atau pembeli yang maunya sis p'
   ].join('\n');
-  const imageFile = type === 'JUAL AKUN' ? japostImage.files?.[0] : null;
-  const target = 'https://wa.me/6285196322613?text=' + encodeURIComponent(message);
-  // Buka langsung chat nomor admin; lampiran gambar tetap perlu dikirim manual karena wa.me tidak mendukung lampiran otomatis.
-  window.location.href = target;
+  let imageBase64 = '';
   if (imageFile) {
-    setTimeout(() => alert('Chat admin YANX Store sudah dibuka. Tekan ikon lampiran di WhatsApp, pilih Galeri, lalu kirim gambar akun.'), 1000);
+    imageBase64 = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+      reader.onerror = () => reject(new Error('Gagal membaca gambar.'));
+      reader.readAsDataURL(imageFile);
+    }).catch(error => { alert(error.message); return ''; });
+    if (!imageBase64) return;
+  }
+  const originalLabel = submitButton.textContent;
+  submitButton.disabled = true;
+  submitButton.textContent = 'MENGIRIM JAPOST...';
+  try {
+    const response = await fetch('https://yanx-store.vercel.app/api/japost', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        type,
+        message,
+        imageBase64,
+        imageMimeType: imageFile?.type || '',
+        imageName: imageFile?.name || ''
+      })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || 'Pengiriman gagal. Periksa pengaturan WhatsApp Cloud API.');
+    }
+    alert('JAPOST berhasil dikirim ke admin YANX Store.');
+    event.currentTarget.reset();
+    japostImageField.hidden = true;
+    japostImage.required = false;
+  } catch (error) {
+    alert('JAPOST belum terkirim: ' + error.message);
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = originalLabel;
   }
 });
 </script>
