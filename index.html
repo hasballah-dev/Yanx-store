@@ -1200,23 +1200,12 @@ document.getElementById('japostForm')?.addEventListener('submit', async (event) 
     document.getElementById('japostImageField').hidden = true;
     document.getElementById('japostImage').required = false;
   } catch (error) {
-    // Fallback agar pengguna tetap dapat mengirim JAPOST saat API Vercel/CORS gagal.
-    try {
-      if (imageFile && navigator.share && navigator.canShare && navigator.canShare({ files: [imageFile] })) {
-        await navigator.share({ title: 'JAPOST YANX', text: message, files: [imageFile] });
-        alert('JAPOST siap dibagikan. Pilih WhatsApp lalu pilih Admin YANX STORE.');
-      } else {
-        window.location.href = 'https://wa.me/6285196322613?text=' + encodeURIComponent(message);
-        alert('Format JAPOST dibuka ke WhatsApp Admin. Jika ada gambar, lampirkan gambar akun sebelum mengirim.');
-      }
-      form.reset();
-      document.getElementById('japostImageField').hidden = true;
-      document.getElementById('japostImage').required = false;
-    } catch (fallbackError) {
-      if (fallbackError.name !== 'AbortError') {
-        alert('Pengiriman belum berhasil. Coba buka WhatsApp Admin dan kirim format JAPOST secara manual.');
-      }
+    // Selalu buka percakapan Admin secara langsung; jangan tampilkan menu pilih kontak.
+    const adminChat = 'https://wa.me/6285196322613?text=' + encodeURIComponent(message);
+    if (imageFile) {
+      alert('WhatsApp Admin akan terbuka langsung. Karena koneksi server JAPOST sedang gagal, lampirkan gambar akun di chat tersebut sebelum mengirim.');
     }
+    window.location.href = adminChat;
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = originalLabel;
