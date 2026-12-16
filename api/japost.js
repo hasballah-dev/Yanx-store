@@ -1,18 +1,16 @@
+export const config = { api: { bodyParser: { sizeLimit: '5mb' } } };
+
 const GRAPH_VERSION = process.env.WHATSAPP_API_VERSION || 'v25.0';
 const ADMIN_PHONE = process.env.JAPOST_ADMIN_PHONE || '6285196322613';
 
 export default async function handler(req, res) {
-  const origin = req.headers.origin || '';
-  const allowedOrigins = [
-    'https://hasballah-dev.github.io',
-    'https://yanx-store.vercel.app'
-  ];
-  if (allowedOrigins.includes(origin)) {
-    res.setHeader('Access-Control-Allow-Origin', origin);
-    res.setHeader('Vary', 'Origin');
-  }
+  // Endpoint ini memang dipanggil dari GitHub Pages dan domain Vercel.
+  // Wildcard aman untuk endpoint publik ini karena tidak memakai cookie/session browser.
+  res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Max-Age', '86400');
+  res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ success: false, error: 'Method tidak diizinkan.' });
 
