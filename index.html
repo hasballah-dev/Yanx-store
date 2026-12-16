@@ -833,10 +833,10 @@ footer{background:#090b19;border-color:#3c376a}
   <details class="category service-hub">
     <summary><div class="category-art logo-art hub-art"><span>📢</span></div><div class="category-label"><span>📢 JAPOST / JASAPOST</span><span>GRATIS • ISI FORM ＋</span></div></summary>
     <div class="japost-wrap">
-      <div class="tag">FORM JAPOST GRATIS</div>
-      <p class="muted">Isi data sesuai format. Jika memilih JUAL AKUN, sertakan gambar akun.</p>
+      <div class="tag">JAPOST YANX</div>
+      <p class="muted">Isi data sesuai format JAPOST YANX.</p>
       <form id="japostForm" class="joki-form">
-        <label class="order-field">PILIH MAU BELI/JUAL AKUN :
+        <label class="order-field">BELI/JUAL AKUN :
           <select id="japostType" required>
             <option value="">-- Pilih --</option>
             <option value="BELI AKUN">BELI AKUN</option>
@@ -846,7 +846,7 @@ footer{background:#090b19;border-color:#3c376a}
         <label class="order-field">NOMOR PEMBELI/PENJUAL :
           <input id="japostPhone" type="tel" placeholder="Contoh: 081234567890" required>
         </label>
-        <label class="order-field">HARGA YANG DI MAU PEMBELI/PENJUAL : Rp
+        <label class="order-field">HARGA : Rp
           <input id="japostPrice" type="text" inputmode="text" placeholder="Contoh: 250.000" required>
         </label>
         <label class="order-field">LOGIN :
@@ -858,7 +858,7 @@ footer{background:#090b19;border-color:#3c376a}
         <label class="order-field" id="japostImageField" hidden>GAMBAR AKUN :
           <input id="japostImage" type="file" accept="image/*">
         </label>
-        <p class="estimate-note">MC : <b>YANX Store</b><br>Note : Hindari penjual yang tidak mau MC atau pembeli yang maunya sis p.</p>
+        <p class="estimate-note"><b>MC : YANX Store</b><br><b>NOMOR MC : wa.me/6283140717230</b><br>Note : Hindari penjual yang tidak mau MC atau pembeli yang maunya sis p</p>
         <button type="submit" class="btn order-submit">KIRIM DATA JAPOST KE WHATSAPP</button>
       </form>
     </div>
@@ -1003,16 +1003,19 @@ document.getElementById('japostForm')?.addEventListener('submit', async (event) 
   let price = document.getElementById('japostPrice').value.trim().replace(/^rp\.?\s*/i, '').replace(/\s/g, '');
   if (!price) { alert('Isi harga terlebih dahulu.'); return; }
   const message = [
-    'PILIH MAU BELI/JUAL AKUN : ' + type,
+    '𝙅𝘼𝙋𝙊𝙎𝙏 𝙔𝘼𝙉𝙓',
+    '[𝘽𝙐𝙆𝘼𝙉 𝘼𝙆𝙐𝙉 𝘼𝘿𝙈𝙄𝙉]',
+    '',
+    'BELI/JUAL AKUN : ' + type,
     'NOMOR PEMBELI/PENJUAL : wa.me/' + digits,
-    'HARGA YANG DI MAU PEMBELI/PENJUAL : Rp' + price,
+    'HARGA : Rp' + price,
     'LOGIN : ' + document.getElementById('japostLogin').value.trim(),
     'SPEK/KETERANGAN : ' + document.getElementById('japostSpecs').value.trim(),
     'MC : YANX Store',
-    'NOMOR STORE : wa.me/6283140717230',
+    'NOMOR MC : wa.me/6283140717230',
     '',
     'Note : Hindari penjual yang tidak mau MC atau pembeli yang maunya sis p'
-  ].join('\n');
+  ].join('\\n');
   const imageFile = type === 'JUAL AKUN' ? japostImage.files?.[0] : null;
   const target = 'https://wa.me/6285196322613?text=' + encodeURIComponent(message);
   if (imageFile && navigator.share && navigator.canShare) {
