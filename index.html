@@ -990,7 +990,7 @@ document.getElementById('japostForm')?.addEventListener('submit',(event)=>{
     'Biaya JAPOST: GRATIS',
     'Gambar akun akan saya lampirkan setelah chat WhatsApp terbuka.'
   ];
-  window.location.href='https://wa.me/6285196322613?text='+encodeURIComponent(fields.join('\\n'));
+  window.location.href='https://wa.me/6285196322613?text='+encodeURIComponent(fields.join('\n'));
   setTimeout(()=>alert('Setelah WhatsApp terbuka, lampirkan gambar akun yang tadi dipilih.'),700);
 });
 </script>
