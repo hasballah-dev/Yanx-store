@@ -1009,7 +1009,7 @@ footer{margin-bottom:0}
 
 </main>
 <nav class="bottom-nav" aria-label="Navigasi bawah"><a href="#home" class="active"><span class="nav-icon">⌂</span><span>Home</span></a><a href="#jokiSection"><span class="nav-icon">▣</span><span>Joki Kontak</span></a><a href="#topupSection"><span class="nav-icon">▯</span><span>Top Up Game</span></a><a href="#japostSection"><span class="nav-icon">◇</span><span>JAPOST</span></a></nav>
-<footer><div class="wrap">© <span id="year"></span> YANX STORE · WhatsApp Admin: <a class="wa" href="https://wa.me/6285196322613" aria-label="Chat WhatsApp Admin"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp" style="width:26px;height:26px;vertical-align:middle"></a></div></footer>
+<footer><div class="wrap">© <span id="year"></span> YANX STORE · <a class="wa" href="https://wa.me/6285196322613" aria-label="Chat Admin">Chat Admin</a></div></footer>
 
 <script>
 // Klik nominal pada daftar harga Joki Kontak diarahkan ke form, bukan langsung ke WhatsApp.
@@ -1122,7 +1122,8 @@ japostType?.addEventListener('change', () => {
 });
 document.getElementById('japostForm')?.addEventListener('submit', async (event) => {
   event.preventDefault();
-  const submitButton = event.currentTarget.querySelector('button[type="submit"]');
+  const form = event.currentTarget;
+  const submitButton = form.querySelector('button[type="submit"]');
   const type = japostType.value;
   const rawPhone = document.getElementById('japostPhone').value.trim();
   let digits = rawPhone.replace(/[^0-9]/g, '');
@@ -1150,7 +1151,7 @@ document.getElementById('japostForm')?.addEventListener('submit', async (event) 
     return;
   }
   if (imageFile && imageFile.size > 2800000) {
-    alert('Ukuran gambar maksimal 2,8 MB agar bisa dikirim.');
+    alert('Ukuran gambar maksimal 2,8 MB.');
     return;
   }
   const message = [
@@ -1167,41 +1168,27 @@ document.getElementById('japostForm')?.addEventListener('submit', async (event) 
     '',
     'Note : Hindari penjual yang tidak mau MC atau pembeli yang maunya sis p'
   ].join('\n');
-  let imageBase64 = '';
-  if (imageFile) {
-    imageBase64 = await new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
-      reader.onerror = () => reject(new Error('Gagal membaca gambar.'));
-      reader.readAsDataURL(imageFile);
-    }).catch(error => { alert(error.message); return ''; });
-    if (!imageBase64) return;
-  }
   const originalLabel = submitButton.textContent;
   submitButton.disabled = true;
-  submitButton.textContent = 'MENGIRIM JAPOST...';
+  submitButton.textContent = 'MENYIAPKAN JAPOST...';
   try {
-    const response = await fetch('https://yanx-store.vercel.app/api/japost', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        type,
-        message,
-        imageBase64,
-        imageMimeType: imageFile?.type || '',
-        imageName: imageFile?.name || ''
-      })
-    });
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok || !result.success) {
-      throw new Error(result.error || 'Pengiriman gagal. Periksa pengaturan WhatsApp Cloud API.');
+    if (imageFile) {
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [imageFile] })) {
+        await navigator.share({ title: 'JAPOST YANX', text: message, files: [imageFile] });
+      } else {
+        alert('Perangkat/browser belum mendukung kirim gambar dan teks sekaligus. WhatsApp akan dibuka dengan format JAPOST; lampirkan gambar akun sebelum mengirim.');
+        window.location.href = 'https://wa.me/6285196322613?text=' + encodeURIComponent(message);
+      }
+    } else {
+      window.location.href = 'https://wa.me/6285196322613?text=' + encodeURIComponent(message);
     }
-    alert('JAPOST berhasil dikirim ke admin YANX Store.');
-    event.currentTarget.reset();
+    form.reset();
     japostImageField.hidden = true;
     japostImage.required = false;
   } catch (error) {
-    alert('JAPOST belum terkirim: ' + error.message);
+    if (error.name !== 'AbortError') {
+      alert('JAPOST gagal dibuka: ' + (error.message || 'Coba lagi.'));
+    }
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = originalLabel;
