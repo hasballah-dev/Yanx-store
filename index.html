@@ -223,6 +223,38 @@ footer{background:#090b19;border-color:#3c376a}
 }
 
 
+
+/* Samakan ukuran kolom/kotak menu kategori dengan kartu Free Fire; ukuran gambar tidak diubah */
+.category-list{align-items:stretch}
+.category{height:100%;box-sizing:border-box}
+.category summary{display:flex;flex-direction:column;height:100%}
+.category .category-label{
+  box-sizing:border-box;
+  width:100%;
+  min-height:62px;
+  height:62px;
+  flex:0 0 62px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  padding:10px 12px;
+  line-height:1.25;
+}
+.category .category-label span:first-child{min-width:0}
+.category .category-label span:last-child{flex-shrink:0;white-space:nowrap}
+@media(max-width:700px){
+  .category .category-label{
+    min-height:48px;
+    height:48px;
+    flex-basis:48px;
+    padding:6px 8px;
+    gap:4px;
+    font-size:10px;
+  }
+  .category .category-label span:last-child{font-size:8px;padding:4px 5px}
+}
+
 </style></head>
 <body>
 <header><nav class="wrap"><div class="logo">⚡ YANX STORE</div><span class="nav-note">TOP UP GAME • JOKI KONTAK • JAPOST</span></nav></header>
