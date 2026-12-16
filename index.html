@@ -834,18 +834,14 @@ footer{background:#090b19;border-color:#3c376a}
     <summary><div class="category-art logo-art hub-art"><span>📢</span></div><div class="category-label"><span>📢 JAPOST / JASAPOST</span><span>GRATIS • ISI FORM ＋</span></div></summary>
     <div class="japost-wrap">
       <div class="tag">FORM JAPOST GRATIS</div>
-      <p class="muted">Isi detail akun yang ingin dijual atau dicari. Foto akan dipilih dari HP dan dilampirkan sendiri saat WhatsApp terbuka.</p>
+      <p class="muted">Isi data sesuai format untuk penawaran beli atau jual akun.</p>
       <form id="japostForm" class="joki-form">
-        <label class="order-field">Jenis Postingan<select id="japostType" required><option value="">-- Pilih --</option><option value="JUAL AKUN">JUAL AKUN</option><option value="NEED / MENCARI AKUN">NEED / MENCARI AKUN</option></select></label>
-        <label class="order-field">Nama Penjual / Pencari<input id="japostSeller" type="text" placeholder="Nama penjual atau pencari" required></label>
-        <label class="order-field">Nomor Penjual / Pencari<input id="japostPhone" type="tel" placeholder="Contoh: 08xxxxxxxxxx" required></label>
-        <label class="order-field">Harga Akun<input id="japostPrice" type="text" placeholder="Contoh: Rp250.000 / nego / budget" required></label>
-        <label class="order-field">SPEK / KETERANGAN<textarea id="japostSpecs" rows="4" placeholder="Tuliskan spek akun, rank, item, server, kondisi, dan keterangan lainnya" required></textarea></label>
-        <label class="order-field">Metode Login Akun<select id="japostLogin" required><option value="">-- Pilih metode login --</option><option>Google</option><option>Facebook</option><option>Moonton</option><option>TikTok</option><option>Apple ID</option><option>Lainnya / kombinasi</option></select></label>
-        <label class="order-field">Detail Akun / Login<input id="japostAccount" type="text" placeholder="ID akun atau username/email (jangan isi password)" required></label>
-        <label class="order-field">Gambar Akun<input id="japostImage" type="file" accept="image/*" required></label>
-        <img id="japostPreview" class="japost-preview" alt="Pratinjau gambar akun" hidden>
-        <p class="estimate-note">MC / Admin: <b>YANX Store</b> · Biaya JAPOST: <b class="free">GRATIS</b>. Jangan masukkan password pada form ini.</p>
+        <label class="order-field">PILIH MAU BELI / JUAL AKUN<select id="japostType" required><option value="">-- Pilih --</option><option value="BELI AKUN">BELI AKUN</option><option value="JUAL AKUN">JUAL AKUN</option></select></label>
+        <label class="order-field">NOMOR PEMBELI / PENJUAL<input id="japostPhone" type="tel" placeholder="Masukkan nomor WhatsApp" required></label>
+        <label class="order-field">HARGA YANG DI MAU PEMBELI / PENJUAL : Rp<input id="japostPrice" type="text" inputmode="numeric" placeholder="Contoh: 250.000" required></label>
+        <label class="order-field">LOGIN <textarea id="japostLogin" rows="3" placeholder="Isi detail login oleh pembeli / penjual" required></textarea></label>
+        <label class="order-field">SPEK / KETERANGAN <textarea id="japostSpecs" rows="4" placeholder="Isi spek atau keterangan akun" required></textarea></label>
+        <p class="estimate-note">MC: <b>YANX Store</b> · JAPOST <b class="free">GRATIS</b>. Hindari transaksi di luar pengawasan MC.</p>
         <button type="submit" class="btn order-submit">KIRIM DATA JAPOST KE WHATSAPP</button>
       </form>
     </div>
@@ -966,32 +962,19 @@ document.getElementById('jokiStatusForm')?.addEventListener('submit',(event)=>{
   const message='Halo Admin YANX Store, saya ingin cek status pesanan Joki Kontak.\\nKode pesanan: '+code+'\\nNomor WhatsApp: '+phone;
   window.location.href='https://wa.me/6285196322613?text='+encodeURIComponent(message);
 });
-document.getElementById('japostImage')?.addEventListener('change',(event)=>{
-  const file=event.target.files?.[0];
-  const preview=document.getElementById('japostPreview');
-  if(!file){preview.hidden=true;preview.removeAttribute('src');return;}
-  if(!file.type.startsWith('image/')){alert('Pilih file gambar.');event.target.value='';preview.hidden=true;return;}
-  preview.src=URL.createObjectURL(file);preview.hidden=false;
-});
 document.getElementById('japostForm')?.addEventListener('submit',(event)=>{
   event.preventDefault();
-  const image=document.getElementById('japostImage').files?.[0];
-  if(!image){alert('Pilih gambar akun terlebih dahulu.');return;}
   const fields=[
     'Halo Admin YANX Store, saya ingin mengirim JAPOST GRATIS.',
-    'Jenis: '+document.getElementById('japostType').value,
-    'Nama penjual/pencari: '+document.getElementById('japostSeller').value.trim(),
-    'Nomor penjual/pencari: '+document.getElementById('japostPhone').value.trim(),
-    'Harga/budget: '+document.getElementById('japostPrice').value.trim(),
+    'PILIH MAU BELI/JUAL AKUN: '+document.getElementById('japostType').value,
+    'NOMOR PEMBELI/PENJUAL: '+document.getElementById('japostPhone').value.trim(),
+    'HARGA YANG DI MAU PEMBELI/PENJUAL: Rp'+document.getElementById('japostPrice').value.trim(),
+    'LOGIN: '+document.getElementById('japostLogin').value.trim(),
     'SPEK/KETERANGAN: '+document.getElementById('japostSpecs').value.trim(),
-    'Metode login: '+document.getElementById('japostLogin').value,
-    'Detail akun/login: '+document.getElementById('japostAccount').value.trim(),
     'MC: YANX Store',
-    'Biaya JAPOST: GRATIS',
-    'Gambar akun akan saya lampirkan setelah chat WhatsApp terbuka.'
+    'JAPOST: GRATIS'
   ];
-  window.location.href='https://wa.me/6285196322613?text='+encodeURIComponent(fields.join('\n'));
-  setTimeout(()=>alert('Setelah WhatsApp terbuka, lampirkan gambar akun yang tadi dipilih.'),700);
+  window.location.href='https://wa.me/6285196322613?text='+encodeURIComponent(fields.join('\\n'));
 });
 </script>
 <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
