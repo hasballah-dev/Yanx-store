@@ -196,6 +196,32 @@ footer{background:#090b19;border-color:#3c376a}
  .category-label{padding:7px;font-size:9px}
  .category-label span:last-child{font-size:7px;padding:3px 4px}
 }
+
+/* Samakan ukuran area gambar semua kartu kategori seperti Free Fire */
+.category .category-art.logo-art{
+  width:100%;
+  height:clamp(108px, 19vw, 142px);
+  min-height:0;
+  aspect-ratio:16/8;
+  box-sizing:border-box;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.category .category-art.logo-art img{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:82%;
+  max-height:100%;
+  object-fit:contain;
+}
+@media(max-width:480px){
+  .category .category-art.logo-art{height:112px;min-height:0;padding:10px}
+  .category .category-art.logo-art img{max-width:82%;max-height:100%}
+}
+
 </style></head>
 <body>
 <header><nav class="wrap"><div class="logo">⚡ YANX STORE</div><span class="nav-note">TOP UP GAME • JOKI KONTAK • JAPOST</span></nav></header>
