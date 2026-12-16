@@ -75,6 +75,52 @@ body:after{right:-190px;background:radial-gradient(ellipse,#8b5cff 0%,#16c8ff55 
 
 /* Welcome screen and anime banner */
 .welcome-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:#020816;overflow:hidden;isolation:isolate;transition:opacity .65s ease,visibility .65s ease}.welcome-screen:before{content:'';position:absolute;inset:-5%;z-index:-1;background:linear-gradient(90deg,rgba(2,7,22,.76),rgba(2,7,22,.26)),url('https://images-ng.pixai.art/images/thumb/fd1350c0-3eb8-4504-912b-3e27fee42263') center/cover no-repeat;animation:welcomeLive 16s ease-in-out infinite alternate,welcomeGlow 4s ease-in-out infinite alternate;will-change:transform,filter}.welcome-screen:after{content:'🦋　✦　🦋　✧　🦋';position:absolute;inset:0;display:flex;align-items:center;justify-content:space-around;padding:8vh 3vw;color:#8feaff;font-size:clamp(18px,4vw,34px);text-shadow:0 0 18px #16bfff;opacity:.8;pointer-events:none;animation:butterflyDrift 7s ease-in-out infinite alternate}.welcome-card{z-index:2}@keyframes butterflyDrift{from{transform:translate3d(-8px,12px,0) rotate(-3deg);opacity:.45}to{transform:translate3d(10px,-14px,0) rotate(3deg);opacity:.95}}.welcome-screen.hide{opacity:0;visibility:hidden;pointer-events:none}.welcome-card{position:absolute;right:5%;bottom:8%;width:min(440px,42%);padding:clamp(18px,3vw,32px) 18px;text-align:center;border:1px solid #70dfff88;border-radius:22px;background:linear-gradient(135deg,#06142c9c,#07102780);backdrop-filter:blur(4px);box-shadow:0 0 35px #16bfff38}.welcome-card .eyebrow{color:#9cecff;letter-spacing:5px;font-weight:900;font-size:12px}.welcome-card h1{font-size:clamp(38px,9vw,66px);line-height:1.02;margin:14px 0;color:#fff;text-shadow:0 0 22px #28caff}.welcome-card p{color:#d5edff;line-height:1.7;margin:0 auto 25px;max-width:450px}.welcome-card .btn{padding:14px 26px;box-shadow:0 0 25px #10bfff88;animation:buttonPulse 2s infinite}@keyframes welcomeGlow{from{filter:brightness(.88) saturate(1)}to{filter:brightness(1.13) saturate(1.28)}}@keyframes welcomeLive{0%{transform:scale(1.02) translate3d(-1.2%,.5%,0);background-position:48% 48%}50%{transform:scale(1.09) translate3d(1%, -1%,0);background-position:53% 52%}100%{transform:scale(1.04) translate3d(-.5%,1%,0);background-position:58% 46%}}@keyframes buttonPulse{50%{box-shadow:0 0 34px #10bfff}}.hero.killua-hero{position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(3,10,28,.62),rgba(3,10,28,.12)),url('https://images-ng.pixai.art/images/thumb/fd1350c0-3eb8-4504-912b-3e27fee42263') center 38%/cover no-repeat;min-height:340px}.hero.killua-hero .hero-copy{position:relative;z-index:1;text-shadow:0 2px 12px #000}.hero-credit{display:none}@media(max-width:600px){.welcome-screen{background-position:58% center}.welcome-card{right:5%;left:5%;bottom:5%;width:auto;padding:18px 14px;background:linear-gradient(135deg,#06142cbb,#071027a8)}.welcome-card h1{font-size:clamp(32px,9vw,46px)}.hero.killua-hero{min-height:280px;background-position:55% center}}
+
+/* YANX STORE — visual refresh */
+:root{--bg:#050713;--panel:#0c1429;--line:#203c68;--blue:#27c8ff;--cyan:#9beaff;--white:#f4f8ff;--muted:#b2c2dc}
+body{background:radial-gradient(ellipse at 50% -15%,#174a80 0,transparent 42%),linear-gradient(180deg,#050713,#080d1c 55%,#050713);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;letter-spacing:.1px}
+.wrap{width:min(1160px,92%)}
+header{background:rgba(5,8,20,.82);border-bottom:1px solid #5acfff35;box-shadow:0 8px 30px #0005}
+nav{height:76px}
+.logo{font-size:clamp(21px,4vw,27px);letter-spacing:1.5px;text-shadow:0 0 22px #27c8ff99}
+.nav-note{padding:9px 13px;border:1px solid #48cfff44;border-radius:999px;background:#0b1c34;color:#b8edff}
+.btn{border:1px solid #8deaff88;border-radius:13px;padding:12px 18px;background:linear-gradient(115deg,#087fc8,#23d2ec);box-shadow:0 7px 24px #00aaff38;color:#001321;transition:transform .2s,filter .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 10px 30px #00c8ff66}
+.hero.killua-hero{min-height:clamp(270px,38vw,410px);aspect-ratio:2.8/1;margin:28px auto 34px;border:1px solid #69dfff77;border-radius:26px;box-shadow:0 18px 55px #0008,0 0 35px #16c8ff26;background-image:linear-gradient(90deg,rgba(2,7,20,.76),rgba(2,7,20,.32) 48%,rgba(2,7,20,.04)),url('https://images-ng.pixai.art/images/thumb/fd1350c0-3eb8-4504-912b-3e27fee42263');background-size:cover;background-position:center 38%}
+.hero.killua-hero .hero-copy{width:min(55%,560px);padding:clamp(8px,2vw,20px)}
+.hero.killua-hero small{display:inline-block;padding:8px 12px;border:1px solid #9beaff66;border-radius:999px;background:#06182d9c;color:#a8efff;letter-spacing:3px}
+.hero.killua-hero h1{font-size:clamp(42px,8vw,78px);letter-spacing:-2px;margin:15px 0 10px;text-shadow:0 4px 24px #000,0 0 22px #20caff88}
+.hero.killua-hero p{font-size:clamp(14px,2vw,19px);letter-spacing:2px;line-height:1.6;color:#e0f7ff}
+.section{padding:16px 0 42px}
+.section h2{font-size:clamp(24px,4vw,32px);letter-spacing:-.5px;margin:0 0 8px}
+.section>.muted{max-width:700px}
+.category-list{gap:18px;margin-top:24px}
+.category{border:1px solid #29476e;border-radius:20px;background:linear-gradient(145deg,rgba(18,34,62,.96),rgba(7,14,29,.98));box-shadow:0 12px 32px #0005;transition:transform .25s,border-color .25s,box-shadow .25s}
+.category:hover{transform:translateY(-4px);border-color:#5edfff;box-shadow:0 16px 36px #0008,0 0 26px #16c8ff26}
+.category-art{aspect-ratio:16/8.5;background:radial-gradient(ellipse,#1c4770,#071126 72%)}
+.logo-art{height:auto;min-height:150px;padding:24px}
+.logo-art img{max-height:135px;max-width:88%;filter:drop-shadow(0 8px 15px #0008) drop-shadow(0 0 12px #2acfff44)}
+.wa-art img{width:94px;height:94px}
+.category-label{padding:16px 17px;min-height:62px;font-size:14px;letter-spacing:.35px}
+.category-label span:last-child{padding:7px 10px;border-radius:999px;background:#0b2940;border:1px solid #2b83aa;color:#9beaff}
+.category[open]{box-shadow:0 16px 40px #0009,0 0 30px #16c8ff2e}
+.price-list{gap:10px}
+.price-item{padding:13px 14px;border-radius:12px;background:linear-gradient(120deg,#0a1930,#071124);border:1px solid #203e66;transition:background .2s,border-color .2s,transform .2s}
+.price-item:hover{background:#102747;border-color:#39cfff;transform:translateX(2px)}
+.price-item b{color:#9beaff!important}
+.joki-template,.inline-order{background:linear-gradient(145deg,#0b1d35,#071124);border:1px solid #287aa0;border-radius:16px}
+.order-box{background:linear-gradient(145deg,#122541,#071124);border:1px solid #62dcff;border-radius:22px}
+.order-field input,.joki-form input,.joki-form select,.inline-order .order-field input{border-radius:12px;border-color:#31577f;background:#050d1c}
+footer{border-color:#244467;background:#050a16;margin-top:38px}
+.welcome-screen{background:#020713}
+.welcome-screen:before{background-image:linear-gradient(90deg,rgba(2,7,22,.18),rgba(2,7,22,.05)),url('https://images-ng.pixai.art/images/thumb/fd1350c0-3eb8-4504-912b-3e27fee42263');background-position:center;background-size:cover}
+.welcome-card{right:6%;bottom:9%;width:min(450px,44%);border:1px solid #8beaff9c;border-radius:26px;background:linear-gradient(145deg,rgba(5,18,39,.86),rgba(5,11,27,.72));backdrop-filter:blur(12px);box-shadow:0 18px 60px #0008,0 0 35px #16c8ff3b}
+.welcome-card .eyebrow{letter-spacing:4px}
+.welcome-card h1{letter-spacing:-1.5px;text-shadow:0 4px 22px #000,0 0 24px #28caff}
+.wa-float{width:62px;height:62px;right:22px;bottom:22px}
+@media(max-width:700px){nav{height:66px}.nav-note{max-width:58%;text-align:center;line-height:1.4}.hero.killua-hero{aspect-ratio:1.75/1;min-height:260px;background-position:53% center}.hero.killua-hero .hero-copy{width:67%}.hero.killua-hero h1{font-size:clamp(36px,9vw,54px)}.category-list{gap:13px}.logo-art{min-height:130px}.welcome-card{left:5%;right:5%;bottom:5%;width:auto}.welcome-screen:before{background-position:57% center}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style></head>
 <body>
 <div class="welcome-screen" id="welcomeScreen"><div class="welcome-card"><div class="eyebrow">WELCOME TO</div><h1>YANX STORE</h1><p>TOP UP GAME • JOKI KONTAK • JAPOST<br>Semua layanan digital favoritmu dalam satu tempat.</p><button class="btn" id="enterStore" type="button">MASUK KE STORE →</button></div></div>
