@@ -27,7 +27,7 @@ export default async function handler(req, res) {
 
   try {
     const { type, message, imageBase64, imageMimeType, imageName } = req.body || {};
-    if (!['BELI AKUN', 'JUAL AKUN'].includes(type) || typeof message !== 'string' || message.length > 3000) {
+    if (!['BELI AKUN', 'JUAL AKUN'].includes(type) || typeof message !== 'string' || message.length > 1024) {
       return res.status(400).json({ success: false, error: 'Data JAPOST tidak valid.' });
     }
     const hasImage = typeof imageBase64 === 'string' && imageBase64.length > 0;
