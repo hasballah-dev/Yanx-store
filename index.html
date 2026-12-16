@@ -687,28 +687,89 @@ footer{background:#090b19;border-color:#3c376a}
 
 
 
-/* Keep each category card independent when a different category is opened */
+/* Semua kartu menu dibuat lebih kecil, seragam, dan tetap 2 kolom */
 .category-list{
+  display:grid !important;
   grid-template-columns:repeat(2,minmax(0,1fr)) !important;
   align-items:start !important;
   grid-auto-rows:max-content !important;
+  gap:8px !important;
 }
 .category-list > .category,
 .category-list > .category[open]{
+  display:block !important;
   align-self:start !important;
   justify-self:stretch !important;
   grid-column:auto !important;
+  width:100% !important;
+  min-width:0 !important;
   height:max-content !important;
   min-height:0 !important;
+  box-sizing:border-box !important;
 }
 .category-list > .category > summary,
 .category-list > .category[open] > summary{
+  display:flex !important;
+  flex-direction:column !important;
   width:100% !important;
   height:auto !important;
-  aspect-ratio:1 / 1 !important;
+  min-height:0 !important;
+  aspect-ratio:1.35 / 1 !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
 }
-
-</style></head>
+.category-list > .category > summary > .category-art,
+.category-list > .category > summary > .category-art.logo-art{
+  display:flex !important;
+  flex:1 1 0 !important;
+  width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  padding:5px !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+.category-list > .category > summary > .category-art img{
+  max-width:75% !important;
+  max-height:85% !important;
+  width:auto !important;
+  height:auto !important;
+  object-fit:contain !important;
+}
+.category-list > .category > summary > .category-label{
+  display:flex !important;
+  flex:0 0 30px !important;
+  width:100% !important;
+  height:30px !important;
+  min-height:30px !important;
+  box-sizing:border-box !important;
+  padding:4px 6px !important;
+  font-size:8px !important;
+  line-height:1.1 !important;
+  overflow:hidden !important;
+}
+.category-list > .category > summary > .category-label span:last-child{
+  flex-shrink:0 !important;
+  font-size:6px !important;
+  white-space:nowrap !important;
+}
+.category-list > .category > .price-list{
+  display:grid !important;
+  grid-template-columns:1fr !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+  padding:8px !important;
+}
+.category-list > .category > .price-list > .price-item{
+  min-width:0 !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+}
+@media(max-width:360px){
+  .category-list{gap:6px !important}
+  .category-list > .category > summary > .category-label{font-size:7px !important;padding:3px 4px !important}
+  .category-list > .category > summary > .category-label span:last-child{font-size:5px !important}
+}</style></head>
 <body>
 <header><nav class="wrap"><div class="logo">⚡ YANX STORE</div><span class="nav-note">TOP UP GAME • JOKI KONTAK • JAPOST</span></nav></header>
 <a class="wa-float" href="https://wa.me/6285196322613?text=Halo%20YANX%20STORE%2C%20saya%20ingin%20bertanya." aria-label="Chat WhatsApp Admin" title="Chat WhatsApp Admin"><img src="https://cdn.simpleicons.org/whatsapp/FFFFFF" alt="WhatsApp"></a>
