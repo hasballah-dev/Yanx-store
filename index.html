@@ -872,6 +872,33 @@ footer{margin-bottom:0}
 .category-list.service-list>.contact-tile .category-art{height:120px}
 @media(max-width:600px){.category-list.service-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.category-list.service-list>.service-hub>summary{min-height:150px}.category-list.service-list>.service-hub .category-art{height:105px}.category-list.service-list>.service-hub .hub-art span{font-size:48px}.category-list.service-list>.service-hub .category-label{font-size:11px!important;padding:10px 5px!important}.category-list.service-list>.service-hub .category-label span:last-child{font-size:8px!important}}
 
+
+/* Kartu layanan utama: hanya empat menu, isi terbuka setelah kartu dipilih */
+.category-list.service-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;align-items:start}
+.category-list.service-list>#jokiSection{order:1}
+.category-list.service-list>#japostSection{order:2}
+.category-list.service-list>#topupSection{order:3}
+.category-list.service-list>.contact-tile{order:4}
+.category-list.service-list>.service-hub{min-width:0;align-self:start}
+.category-list.service-list>.service-hub>summary{min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.category-list.service-list>.service-hub .category-art{height:112px;min-height:0;aspect-ratio:auto;background:radial-gradient(circle,#7757a5,#24183f 72%)}
+.category-list.service-list>.service-hub .hub-art span{font-size:52px;filter:drop-shadow(0 0 14px #f5a9ed)}
+.category-list.service-list>.service-hub .category-label{display:flex;flex-direction:column;gap:5px;justify-content:center;text-align:center;min-height:55px;padding:8px}
+.category-list.service-list>.service-hub .category-label span:last-child{background:none;border:0;color:#e1d3ff;font-size:10px}
+.category-list.service-list>.service-hub[open]{grid-column:1/-1}
+.category-list.service-list>.service-hub[open]>summary{min-height:120px;flex-direction:row;justify-content:flex-start}
+.category-list.service-list>.service-hub[open] .category-art{width:88px;height:88px;flex:0 0 88px}
+.category-list.service-list>.contact-tile{border:1px solid #9472c7;border-radius:20px;background:linear-gradient(145deg,#34205d,#21163f);box-shadow:0 10px 25px #0006;overflow:hidden}
+.category-list.service-list>.contact-tile .category-art{height:112px}
+.joki-package-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 20px}
+.joki-package{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid #8665b8;border-radius:15px;background:linear-gradient(145deg,#35205d,#211638);min-width:0}
+.joki-package b{font-size:13px;color:#f5d9ff}
+.joki-package strong{font-size:19px;color:#ff9edc}
+.joki-package small{font-size:11px;line-height:1.5;color:#d1c3e8}
+#topupSection .game-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+#topupSection .game-list>.category{min-width:0}
+@media(max-width:600px){.category-list.service-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.category-list.service-list>.service-hub>summary{min-height:148px}.category-list.service-list>.service-hub .category-art{height:96px}.category-list.service-list>.service-hub .hub-art span{font-size:45px}.category-list.service-list>.service-hub .category-label{font-size:11px;padding:7px 4px}.category-list.service-list>.service-hub .category-label span:last-child{font-size:8px}.joki-package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style></head>
 <body>
 <header><nav class="wrap"><div class="logo">✦ YANX STORE</div><span class="nav-note">TOP UP GAME • JOKI KONTAK • JAPOST</span></nav></header>
@@ -890,6 +917,15 @@ footer{margin-bottom:0}
   <details class="category service-hub" id="jokiSection">
     <summary><div class="category-art logo-art hub-art"><span>📱</span></div><div class="category-label"><span>📱 JOKI KONTAK</span><span>PILIH DURASI ＋</span></div></summary>
     <div class="joki-template">
+      <div class="tag">PAKET & HARGA JOKI KONTAK</div>
+      <div class="joki-package-grid">
+        <div class="joki-package"><b>JOKI 1 HARI</b><strong>Rp1.000</strong><small>Layanan Push Kontak selama 1 hari</small></div>
+        <div class="joki-package"><b>JOKI 2 HARI</b><strong>Rp2.000</strong><small>Layanan Push Kontak selama 2 hari</small></div>
+        <div class="joki-package"><b>JOKI 3 HARI</b><strong>Rp4.000</strong><small>Layanan Push Kontak selama 3 hari</small></div>
+        <div class="joki-package"><b>JOKI 4 HARI</b><strong>Rp5.000</strong><small>Layanan Push Kontak selama 4 hari</small></div>
+        <div class="joki-package"><b>JOKI 1 MINGGU</b><strong>Rp15.000</strong><small>Layanan Push Kontak selama 7 hari</small></div>
+        <div class="joki-package"><b>JOKI PERMANEN</b><strong>Rp10.000</strong><small>Layanan Push Kontak permanen</small></div>
+      </div>
       <div class="tag">PEMESANAN JOKI KONTAK</div>
       <form id="jokiForm" class="joki-form">
         <label class="order-field">Nama Pembeli<input id="jokiName" name="buyerName" type="text" placeholder="Nama pembeli" required></label>
