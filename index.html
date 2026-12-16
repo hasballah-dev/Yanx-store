@@ -1123,7 +1123,7 @@ document.getElementById('japostForm')?.addEventListener('submit', async (event) 
   event.preventDefault();
   const form = event.currentTarget;
   const submitButton = form.querySelector('button[type="submit"]');
-  const type = japostType.value;
+  const type = document.getElementById('japostType').value;
   const rawPhone = document.getElementById('japostPhone').value.trim();
   let digits = rawPhone.replace(/[^0-9]/g, '');
   if (digits.startsWith('0')) digits = '62' + digits.slice(1);
@@ -1140,7 +1140,7 @@ document.getElementById('japostForm')?.addEventListener('submit', async (event) 
     alert('Lengkapi harga, login, dan spek/keterangan.');
     return;
   }
-  const imageFile = type === 'JUAL AKUN' ? japostImage.files?.[0] : null;
+  const imageFile = type === 'JUAL AKUN' ? document.getElementById('japostImage').files?.[0] : null;
   if (type === 'JUAL AKUN' && !imageFile) {
     alert('Pilih gambar akun terlebih dahulu.');
     return;
@@ -1169,25 +1169,38 @@ document.getElementById('japostForm')?.addEventListener('submit', async (event) 
   ].join('\n');
   const originalLabel = submitButton.textContent;
   submitButton.disabled = true;
-  submitButton.textContent = 'MENYIAPKAN JAPOST...';
+  submitButton.textContent = 'MENGIRIM JAPOST KE ADMIN...';
   try {
+    let imageBase64 = '';
     if (imageFile) {
-      if (navigator.share && navigator.canShare && navigator.canShare({ files: [imageFile] })) {
-        await navigator.share({ title: 'JAPOST YANX', text: message, files: [imageFile] });
-      } else {
-        alert('Perangkat/browser belum mendukung kirim gambar dan teks sekaligus. WhatsApp akan dibuka dengan format JAPOST; lampirkan gambar akun sebelum mengirim.');
-        window.location.href = 'https://wa.me/6285196322613?text=' + encodeURIComponent(message);
-      }
-    } else {
-      window.location.href = 'https://wa.me/6285196322613?text=' + encodeURIComponent(message);
+      imageBase64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+        reader.onerror = () => reject(new Error('Gambar gagal dibaca.'));
+        reader.readAsDataURL(imageFile);
+      });
     }
+    const response = await fetch('https://yanx-store.vercel.app/api/japost', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        type,
+        message,
+        imageBase64,
+        imageMimeType: imageFile?.type || '',
+        imageName: imageFile?.name || ''
+      })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || 'JAPOST gagal dikirim ke admin.');
+    }
+    alert('JAPOST berhasil dikirim langsung ke WhatsApp Admin YANX STORE.');
     form.reset();
-    japostImageField.hidden = true;
-    japostImage.required = false;
+    document.getElementById('japostImageField').hidden = true;
+    document.getElementById('japostImage').required = false;
   } catch (error) {
-    if (error.name !== 'AbortError') {
-      alert('JAPOST gagal dibuka: ' + (error.message || 'Coba lagi.'));
-    }
+    alert('JAPOST belum terkirim: ' + (error.message || 'Periksa koneksi lalu coba lagi.'));
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = originalLabel;
