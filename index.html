@@ -855,6 +855,23 @@ footer{margin-bottom:0}
  .bottom-nav{left:2.5%;right:2.5%;bottom:8px}
 }
 
+
+/* Susunan menu GitHub Pages mengikuti referensi mobile: dua kolom */
+.category-list.service-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important;align-items:stretch}
+.category-list.service-list>.service-hub{min-width:0;order:5}
+.category-list.service-list>#jokiSection{order:1}
+.category-list.service-list>#japostSection{order:2}
+.category-list.service-list>#topupSection{order:3}
+.category-list.service-list>.contact-tile{order:4;display:block;text-decoration:none;color:inherit}
+.category-list.service-list>.service-hub>summary{min-height:175px;display:flex;flex-direction:column;justify-content:center}
+.category-list.service-list>.service-hub .category-art{height:120px;min-height:0;aspect-ratio:auto;background:radial-gradient(circle,#674b91,#21163e 72%)}
+.category-list.service-list>.service-hub .hub-art span{font-size:54px;filter:drop-shadow(0 0 14px #f5a9ed)}
+.category-list.service-list>.service-hub .category-label{display:flex;flex-direction:column;gap:5px;justify-content:center;text-align:center;min-height:65px;padding:10px}
+.category-list.service-list>.service-hub .category-label span:last-child{background:none;border:0;color:#d8c8ff;font-size:10px}
+.category-list.service-list>.contact-tile{border:1px solid #795ca8;border-radius:20px;background:linear-gradient(145deg,#28194b,#17112f);box-shadow:0 10px 25px #0006;overflow:hidden}
+.category-list.service-list>.contact-tile .category-art{height:120px}
+@media(max-width:600px){.category-list.service-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.category-list.service-list>.service-hub>summary{min-height:150px}.category-list.service-list>.service-hub .category-art{height:105px}.category-list.service-list>.service-hub .hub-art span{font-size:48px}.category-list.service-list>.service-hub .category-label{font-size:11px!important;padding:10px 5px!important}.category-list.service-list>.service-hub .category-label span:last-child{font-size:8px!important}}
+
 </style></head>
 <body>
 <header><nav class="wrap"><div class="logo">✦ YANX STORE</div><span class="nav-note">TOP UP GAME • JOKI KONTAK • JAPOST</span></nav></header>
@@ -925,6 +942,7 @@ footer{margin-bottom:0}
       </form>
     </div>
   </details>
+  <a class="category service-hub contact-tile" href="https://wa.me/6285196322613?text=Halo%20Admin%20YANX%20Store%2C%20saya%20butuh%20bantuan." aria-label="Contact Admin"><div class="category-art logo-art hub-art"><span>💬</span></div><div class="category-label"><span>💬 CONTACT ADMIN</span><span>CHAT WHATSAPP ↗</span></div></a>
 </div></section>
 
 
