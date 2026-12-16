@@ -899,6 +899,18 @@ footer{margin-bottom:0}
 #topupSection .game-list>.category{min-width:0}
 @media(max-width:600px){.category-list.service-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.category-list.service-list>.service-hub>summary{min-height:148px}.category-list.service-list>.service-hub .category-art{height:96px}.category-list.service-list>.service-hub .hub-art span{font-size:45px}.category-list.service-list>.service-hub .category-label{font-size:11px;padding:7px 4px}.category-list.service-list>.service-hub .category-label span:last-child{font-size:8px}.joki-package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* FIX LAYOUT UTAMA — empat layanan ditampilkan dahulu, isi hanya muncul saat dipilih */
+.category-list.service-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:start!important}
+.category-list.service-list>.service-hub{display:block!important;grid-column:auto!important;width:100%!important;min-width:0!important;height:auto!important;align-self:start!important}
+.category-list.service-list>.service-hub>summary{display:flex!important;flex-direction:column!important;min-height:145px!important;height:auto!important;aspect-ratio:auto!important;cursor:pointer}
+.category-list.service-list>.service-hub[open]{grid-column:1/-1!important}
+.category-list.service-list>.service-hub[open]>summary{min-height:95px!important;flex-direction:row!important;align-items:center!important}
+.category-list.service-list>.service-hub[open]>.game-list,
+.category-list.service-list>.service-hub[open]>.joki-template,
+.category-list.service-list>.service-hub[open]>.japost-wrap{display:block!important}
+.category-list.service-list>.contact-tile{display:block!important;grid-column:auto!important;width:100%!important;min-width:0!important;text-decoration:none!important;color:inherit!important}
+@media(max-width:600px){.category-list.service-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.category-list.service-list>.service-hub>summary{min-height:135px!important}}
 </style></head>
 <body>
 <header><nav class="wrap"><div class="logo">✦ YANX STORE</div><span class="nav-note">TOP UP GAME • JOKI KONTAK • JAPOST</span></nav></header>
@@ -1194,6 +1206,18 @@ document.getElementById('japostForm')?.addEventListener('submit', async (event) 
 });
 </script>
 <script>document.querySelectorAll('.bottom-nav a').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.bottom-nav a').forEach(item=>item.classList.remove('active'));link.classList.add('active');const target=document.querySelector(link.getAttribute('href'));if(target?.matches('details'))target.open=true;}));\ndocument.querySelectorAll('.bottom-nav a').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.bottom-nav a').forEach(item=>item.classList.remove('active'));link.classList.add('active');const target=document.querySelector(link.getAttribute('href'));if(target?.matches('details'))target.open=true;}));
-document.getElementById('year').textContent=new Date().getFullYear()</script>
+document.getElementById('year').textContent=new Date().getFullYear()
+// Pastikan urutan menu layanan benar tanpa bergantung pada urutan CSS.
+(() => {
+  const list = document.querySelector('.category-list.service-list');
+  if (!list) return;
+  ['jokiSection','japostSection','topupSection'].forEach(id => {
+    const item = document.getElementById(id);
+    if (item && item.parentElement === list) list.appendChild(item);
+  });
+  const contact = list.querySelector('.contact-tile');
+  if (contact) list.appendChild(contact);
+})();
+</script>
 
 </body></html>
