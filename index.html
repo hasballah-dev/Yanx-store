@@ -395,6 +395,16 @@ footer{background:#090b19;border-color:#3c376a}
 /* Open details use the full row so the price list stays readable */
 .category[open]{grid-column:1/-1}
 
+
+/* Keep the opened game tile itself the same small square size */
+.category[open] summary{width:calc((100% - 27px)/4)}
+@media(max-width:700px){
+  .category[open] summary{width:calc((100% - 16px)/3)}
+}
+@media(max-width:360px){
+  .category[open] summary{width:calc((100% - 12px)/3)}
+}
+
 </style></head>
 <body>
 <header><nav class="wrap"><div class="logo">⚡ YANX STORE</div><span class="nav-note">TOP UP GAME • JOKI KONTAK • JAPOST</span></nav></header>
