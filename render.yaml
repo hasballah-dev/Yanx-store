@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: yanx-store-japost-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: WHATSAPP_ACCESS_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: JAPOST_ADMIN_PHONE
+        value: "6285196322613"
+      - key: WHATSAPP_API_VERSION
+        value: "v25.0"
