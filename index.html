@@ -1018,20 +1018,10 @@ document.getElementById('japostForm')?.addEventListener('submit', async (event) 
   ].join('\n');
   const imageFile = type === 'JUAL AKUN' ? japostImage.files?.[0] : null;
   const target = 'https://wa.me/6285196322613?text=' + encodeURIComponent(message);
-  if (imageFile && navigator.share && navigator.canShare) {
-    try {
-      const shareData = { title: 'JAPOST YANX Store', text: message, files: [imageFile] };
-      if (navigator.canShare(shareData)) {
-        await navigator.share(shareData);
-        return;
-      }
-    } catch (error) {
-      if (error && error.name === 'AbortError') return;
-    }
-  }
+  // Buka langsung chat nomor admin; lampiran gambar tetap perlu dikirim manual karena wa.me tidak mendukung lampiran otomatis.
   window.location.href = target;
   if (imageFile) {
-    setTimeout(() => alert('WhatsApp terbuka dengan format pesan. Lampirkan gambar akun yang tadi dipilih secara manual.'), 900);
+    setTimeout(() => alert('Chat admin YANX Store sudah dibuka. Tekan ikon lampiran di WhatsApp, pilih Galeri, lalu kirim gambar akun.'), 1000);
   }
 });
 </script>
