@@ -1180,7 +1180,7 @@ document.getElementById('japostForm')?.addEventListener('submit', async (event) 
         reader.readAsDataURL(imageFile);
       });
     }
-    const response = await fetch('https://yanx-store.vercel.app/api/japost', {
+    const response = await fetch('https://yanx-store-japost-api.onrender.com/api/japost', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -1200,12 +1200,8 @@ document.getElementById('japostForm')?.addEventListener('submit', async (event) 
     document.getElementById('japostImageField').hidden = true;
     document.getElementById('japostImage').required = false;
   } catch (error) {
-    // Selalu buka percakapan Admin secara langsung; jangan tampilkan menu pilih kontak.
-    const adminChat = 'https://wa.me/6285196322613?text=' + encodeURIComponent(message);
-    if (imageFile) {
-      alert('WhatsApp Admin akan terbuka langsung. Karena koneksi server JAPOST sedang gagal, lampirkan gambar akun di chat tersebut sebelum mengirim.');
-    }
-    window.location.href = adminChat;
+    // Jangan alihkan ke cara manual: tampilkan kegagalan API agar gambar tidak perlu dikirim ulang sendiri.
+    alert('JAPOST belum terkirim otomatis. ' + (error?.message || 'Server Render belum aktif atau konfigurasi WhatsApp belum lengkap.') + '\\nSilakan coba lagi setelah server JAPOST aktif.');
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = originalLabel;
