@@ -1015,7 +1015,7 @@ document.getElementById('japostForm')?.addEventListener('submit', async (event) 
     'NOMOR MC : wa.me/6283140717230',
     '',
     'Note : Hindari penjual yang tidak mau MC atau pembeli yang maunya sis p'
-  ].join('\\n');
+  ].join('\n');
   const imageFile = type === 'JUAL AKUN' ? japostImage.files?.[0] : null;
   const target = 'https://wa.me/6285196322613?text=' + encodeURIComponent(message);
   if (imageFile && navigator.share && navigator.canShare) {
