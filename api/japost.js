@@ -4,7 +4,7 @@ const GRAPH_VERSION = process.env.WHATSAPP_API_VERSION || 'v25.0';
 const ADMIN_PHONE = process.env.JAPOST_ADMIN_PHONE || '6285196322613';
 
 export default async function handler(req, res) {
-  // Endpoint ini memang dipanggil dari GitHub Pages dan domain Vercel.
+  // Endpoint ini dipanggil dari website GitHub Pages ke server Render.
   // Wildcard aman untuk endpoint publik ini karena tidak memakai cookie/session browser.
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -20,7 +20,7 @@ export default async function handler(req, res) {
   const textTemplate = process.env.WHATSAPP_TEMPLATE_TEXT || 'japost_yanx_text';
   const templateLanguage = process.env.WHATSAPP_TEMPLATE_LANGUAGE || 'id';
   if (!token || !phoneNumberId) {
-    return res.status(503).json({ success: false, error: 'Server JAPOST belum terhubung. Admin perlu mengisi WHATSAPP_ACCESS_TOKEN dan WHATSAPP_PHONE_NUMBER_ID di Vercel.' });
+    return res.status(503).json({ success: false, error: 'Server JAPOST belum terhubung. Admin perlu mengisi WHATSAPP_ACCESS_TOKEN dan WHATSAPP_PHONE_NUMBER_ID pada Environment Render.' });
   }
 
   try {
