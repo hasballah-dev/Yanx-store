@@ -1280,6 +1280,48 @@ body:has(.topup[open]) .topup-nominal-heading{
 body:has(.topup[open]) .topup-nominal-heading b{font-size:15px;letter-spacing:1px}
 body:has(.topup[open]) .topup-nominal-heading span{font-size:12px;color:#d7c8ed}
 
+
+/* FIX FINAL: checkout top up berada di lapisan modal viewport, bukan terkurung kartu game */
+body:has(.topup[open]) .inline-order{
+ position:fixed!important;left:50%!important;right:auto!important;top:5vh!important;bottom:2vh!important;
+ width:min(680px,92vw)!important;max-width:92vw!important;height:auto!important;
+ transform:translateX(-50%)!important;box-sizing:border-box!important;
+ margin:0!important;z-index:120!important;
+}
+body:has(.topup[open]) .inline-order .price-list{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:12px!important;padding:0 20px!important;box-sizing:border-box!important;
+}
+body:has(.topup[open]) .inline-order .price-item{min-width:0!important;box-sizing:border-box!important}
+body:has(.topup[open]) .inline-order .order-field{margin-left:20px!important;margin-right:20px!important}
+body:has(.topup[open]) .inline-order .order-field input{max-width:100%!important}
+body:has(.topup[open]) .inline-order .topup-data-header{width:100%!important;box-sizing:border-box!important}
+body:has(.topup[open]) .inline-order .topup-data-heading{min-width:0!important;overflow-wrap:anywhere}
+body:has(.topup[open])::before{
+ background:linear-gradient(180deg,rgba(13,5,31,.36),rgba(12,5,28,.84)),url("https://image.cdn2.seaart.me/2023-11-25/23640412242613253/ce7136bff4f4fdc1a9ab5ae65f1ee4c8f3d20489_high.webp") center/cover no-repeat!important;
+}
+@media(max-width:600px){
+ body:has(.topup[open]) .inline-order{left:4vw!important;right:4vw!important;top:4vh!important;bottom:2vh!important;width:auto!important;max-width:none!important;transform:none!important}
+ body:has(.topup[open]) .inline-order .price-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;padding:0 14px!important}
+}
+/* Banner utama anime gamer cewek bernuansa ungu */
+.hero.killua-hero{
+ justify-content:flex-start!important;
+ background-image:linear-gradient(90deg,rgba(12,5,31,.82) 0%,rgba(12,5,31,.56) 42%,rgba(12,5,31,.08) 100%),url("https://image.cdn2.seaart.me/2023-11-25/23640412242613253/ce7136bff4f4fdc1a9ab5ae65f1ee4c8f3d20489_high.webp")!important;
+ background-position:center!important;background-size:cover!important;
+ border-color:#8052bd!important;box-shadow:0 0 40px #a65cff2b!important;
+}
+.hero.killua-hero .hero-copy{width:min(52%,470px)!important;text-align:left!important}
+.hero.killua-hero h1{color:#fff!important;text-shadow:0 0 22px #b36cff!important}
+.hero.killua-hero small,.hero.killua-hero p{color:#e4caff!important}
+@media(max-width:600px){
+ .hero.killua-hero{
+  aspect-ratio:1.72/1!important;min-height:220px!important;
+  background-image:linear-gradient(90deg,rgba(12,5,31,.86) 0%,rgba(12,5,31,.60) 52%,rgba(12,5,31,.16) 100%),url("https://image.cdn2.seaart.me/2023-11-25/23640412242613253/ce7136bff4f4fdc1a9ab5ae65f1ee4c8f3d20489_high.webp")!important;
+  background-position:center!important;background-size:cover!important;
+ }
+ .hero.killua-hero .hero-copy{width:66%!important}
+}
 </style></head>
 <body>
 <header><nav class="wrap"><div class="logo">✦ YANX STORE</div><span class="nav-note">TOP UP GAME • JOKI KONTAK • JAPOST</span></nav></header>
@@ -1412,7 +1454,7 @@ document.querySelectorAll('.topup').forEach(group => {
   const panel = document.createElement('section');
   panel.className = 'inline-order';
   panel.innerHTML = '<div class="topup-data-header"><div class="topup-data-icon">🎮</div><div class="topup-data-heading"><b>Data Top Up</b><small>'+game+' — masukkan data akun</small></div><button type="button" class="topup-data-close" aria-label="Tutup">×</button></div><div class="tag">1. DATA PEMAIN</div><h3>Masukkan ID Player</h3><p class="muted">Isi ID akun game dengan benar.</p>';
-  panel.querySelector('.topup-data-close').addEventListener('click',()=>{group.open=false;document.body.style.overflow='';});
+  panel.querySelector('.topup-data-close').addEventListener('click',()=>{group.open=false;panel.remove();document.body.style.overflow='';});
   const fields = game === 'Mobile Legends'
     ? [['userId','User ID Mobile Legends'],['zoneId','Zone ID Mobile Legends']]
     : [['playerId', game === 'PUBG Mobile' ? 'Character ID PUBG Mobile' : 'Player ID ' + game]];
@@ -1436,7 +1478,7 @@ document.querySelectorAll('.topup').forEach(group => {
   panel.appendChild(submit);
   const priceList = group.querySelector('.price-list');
   if(priceList){priceList.parentElement.removeChild(priceList);const nominal=document.createElement('div');nominal.className='topup-nominal-heading';nominal.innerHTML='<b>2. PILIH NOMINAL</b><span>Ketuk untuk lanjut bayar</span>';panel.appendChild(nominal);panel.appendChild(priceList);}
-  group.querySelector('summary').after(panel);
+  document.body.appendChild(panel);
   let selected = null;
   priceList.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', event => {
