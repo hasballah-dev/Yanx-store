@@ -1,0 +1,11 @@
+name = "yanx-store-japost-api"
+main = "worker.js"
+compatibility_date = "2026-12-17"
+workers_dev = true
+
+[vars]
+JAPOST_ADMIN_PHONE = "6285196322613"
+WHATSAPP_API_VERSION = "v25.0"
+WHATSAPP_TEMPLATE_IMAGE = "japost_yanx_image"
+WHATSAPP_TEMPLATE_TEXT = "japost_yanx_text"
+WHATSAPP_TEMPLATE_LANGUAGE = "id"
