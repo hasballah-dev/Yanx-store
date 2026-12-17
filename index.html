@@ -1118,6 +1118,78 @@ body:has(#topupSection[open]) #topupSection .game-list>.category .price-list{gri
  body:has(#topupSection[open]) #topupSection .game-list>.category .category-label{font-size:10px!important}
 }
 
+
+/* TOP UP GAME — layout kartu mengikuti referensi YANX */
+body:has(#topupSection[open]) #topupSection>.game-list{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:14px!important;margin:0!important;padding:0 12px 28px!important;
+}
+body:has(#topupSection[open]) #topupSection>.game-list>.category{
+ width:100%!important;min-width:0!important;align-self:start;
+ border:1px solid #604784!important;border-radius:19px!important;
+ background:linear-gradient(150deg,#291b4b,#1a1230)!important;
+ box-shadow:0 5px 18px #0005!important;overflow:hidden!important;
+}
+body:has(#topupSection[open]) #topupSection>.game-list>.category>summary{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:8px!important;padding:12px!important;min-height:0!important;
+ aspect-ratio:auto!important;
+}
+body:has(#topupSection[open]) #topupSection>.game-list>.category .category-art{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;height:auto!important;min-height:0!important;
+ aspect-ratio:1/1!important;flex:0 0 auto!important;padding:0!important;
+ border-radius:15px!important;overflow:hidden!important;
+ background:#201536!important;
+}
+body:has(#topupSection[open]) #topupSection>.game-list>.category .category-art img{
+ width:100%!important;height:100%!important;max-width:100%!important;max-height:none!important;
+ object-fit:cover!important;filter:none!important;
+}
+body:has(#topupSection[open]) #topupSection>.game-list>.category .category-label{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:center!important;gap:8px!important;width:100%!important;
+ min-height:0!important;padding:2px 0 0!important;text-align:center!important;
+ color:#fff!important;font-size:14px!important;font-weight:900!important;
+}
+body:has(#topupSection[open]) #topupSection>.game-list>.category .category-label span:first-child{
+ display:block!important;text-align:center!important;color:#fff!important;
+ font-size:14px!important;line-height:1.3!important;
+}
+body:has(#topupSection[open]) #topupSection>.game-list>.category .category-label span:last-child{
+ display:block!important;width:100%!important;box-sizing:border-box!important;
+ padding:12px 8px!important;border-radius:12px!important;
+ background:linear-gradient(105deg,#e45bc5,#9d82ff)!important;
+ color:#fff!important;font-size:13px!important;font-weight:900!important;
+ text-align:center!important;letter-spacing:.2px!important;
+}
+body:has(#topupSection[open]) #topupSection>.game-list>.category .price-list{
+ display:grid!important;grid-template-columns:1fr!important;gap:8px!important;
+ padding:0 12px 14px!important;
+}
+body:has(#topupSection[open]) #topupSection>.game-list>.category .price-item{
+ background:#171126!important;border:1px solid #49375f!important;color:#f7efff!important;
+}
+body:has(#topupSection[open]) #topupSection>.game-list>.category .price-item b{color:#e5b8ff!important}
+body:has(#topupSection[open]) .topup-page-heading{
+ padding:24px 8px 18px!important;text-align:center!important;
+}
+body:has(#topupSection[open]) .topup-page-heading h1{
+ margin:0 0 12px!important;color:#fff!important;font-size:clamp(25px,6vw,34px)!important;
+ font-weight:950!important;letter-spacing:-.5px!important;
+}
+body:has(#topupSection[open]) .topup-page-heading p{
+ margin:0!important;color:#c5b9dc!important;font-size:15px!important;
+}
+@media(max-width:600px){
+ body:has(#topupSection[open]) #topupSection>.game-list{gap:12px!important;padding:0 10px 25px!important}
+ body:has(#topupSection[open]) #topupSection>.game-list>.category>summary{padding:10px!important;gap:8px!important}
+ body:has(#topupSection[open]) #topupSection>.game-list>.category .category-label span:first-child{font-size:12px!important}
+ body:has(#topupSection[open]) #topupSection>.game-list>.category .category-label span:last-child{font-size:12px!important;padding:11px 6px!important}
+ body:has(#topupSection[open]) .topup-page-heading{padding:24px 6px 18px!important}
+ body:has(#topupSection[open]) .topup-page-heading p{font-size:14px!important}
+}
+
 </style></head>
 <body>
 <header><nav class="wrap"><div class="logo">✦ YANX STORE</div><span class="nav-note">TOP UP GAME • JOKI KONTAK • JAPOST</span></nav></header>
@@ -1370,6 +1442,33 @@ document.getElementById('year').textContent=new Date().getFullYear()
   });
  });
  window.addEventListener('popstate',()=>closeServices());
+})();
+</script>
+
+
+<script>
+/* Tampilan halaman Top Up sesuai referensi: judul, kartu kotak, tombol pilih game */
+(() => {
+ const section=document.getElementById('topupSection');
+ if(!section)return;
+ const list=section.querySelector(':scope > .game-list');
+ if(!list)return;
+ if(!list.querySelector('.topup-page-heading')){
+  const heading=document.createElement('div');
+  heading.className='topup-page-heading';
+  heading.innerHTML='<h1>TOP UP GAME</h1><p>Pilih game favorit untuk mulai top up</p>';
+  const back=list.querySelector(':scope > .service-back-home');
+  if(back) back.insertAdjacentElement('afterend',heading); else list.prepend(heading);
+ }
+ const order=['Mobile Legends','Free Fire','PUBG Mobile','Honor of Kings','Free Fire MAX'];
+ [...list.querySelectorAll(':scope > details[data-game]')].sort((a,b)=>{
+  const ai=order.indexOf(a.dataset.game),bi=order.indexOf(b.dataset.game);
+  return (ai<0?99:ai)-(bi<0?99:bi);
+ }).forEach(el=>list.appendChild(el));
+ list.querySelectorAll(':scope > details[data-game]').forEach(el=>{
+  const spans=el.querySelectorAll(':scope > summary .category-label span');
+  if(spans.length>1){spans[0].textContent=el.dataset.game;spans[1].textContent='Pilih Game';}
+ });
 })();
 </script>
 
