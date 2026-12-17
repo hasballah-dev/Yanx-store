@@ -938,6 +938,29 @@ footer{margin-bottom:0}
 #jokiSection .estimate-note{color:#bdd2c8}
 @media(max-width:600px){#jokiSection>.joki-template{padding:14px}#jokiSection .joki-package-card{padding:17px}#jokiSection .joki-package-card>strong{font-size:24px}}
 
+
+/* Checkout Joki Kontak: modal ungu mengikuti tema asli YANX STORE */
+.joki-checkout{display:none;position:fixed;inset:0;z-index:120;background:rgba(2,4,15,.91);align-items:center;justify-content:center;padding:14px;overflow-y:auto}
+.joki-checkout.show{display:flex}
+.joki-checkout-box{position:relative;width:min(620px,100%);max-height:92dvh;overflow-y:auto;padding:24px 22px 20px;border:1px solid #7657a3;border-radius:25px;background:linear-gradient(145deg,#281b45,#17112d);box-shadow:0 0 40px #a66cff22;color:#f7efff}
+.joki-checkout-close{position:absolute;right:16px;top:14px;width:48px;height:48px;border:1px solid #594477;border-radius:16px;background:#302447;color:#eee;font-size:28px;cursor:pointer}
+.joki-checkout-box h2{text-align:center;margin:4px 48px 12px;font-size:23px}
+.joki-checkout-sub{text-align:center;color:#b9abc9;line-height:1.5;margin:0 auto 20px;max-width:400px}
+.joki-summary{padding:17px;border:1px solid #49375f;border-radius:15px;background:#120d23;display:grid;gap:10px;margin-bottom:22px}
+.joki-summary span{color:#b9abc9}.joki-summary b{font-size:19px}.joki-summary strong{font-size:23px;color:#d49cff}
+.joki-section-label{font-size:13px;font-weight:900;letter-spacing:1px;color:#c6a2ff;margin:12px 0 16px}
+.joki-section-label:before{content:"";display:inline-block;width:26px;height:4px;border-radius:5px;background:#a77aff;margin:0 12px 3px 0}
+.joki-checkout-field{display:block;font-size:14px;font-weight:800;margin:16px 0;color:#eee5fa}
+.joki-checkout-field input{display:block;width:100%;box-sizing:border-box;margin-top:9px;padding:16px;border:1px solid #40344f;border-radius:15px;background:#0c0a17;color:#fff;font:inherit;outline:none}
+.joki-checkout-field input:focus{border-color:#b58aff;box-shadow:0 0 0 2px #a77aff22}
+.joki-phone-note{display:block;color:#a99ab9;margin-top:-7px}
+.joki-format{margin:20px 0;padding:17px;border:1px solid #49375f;border-radius:19px;background:#100d1e}
+.joki-format>b{font-size:17px}.joki-format>p{font-size:13px;color:#b9abc9;line-height:1.5}
+.joki-format-text{padding:15px;border:1px solid #40344f;border-radius:15px;background:#090713;color:#f4eaff;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.joki-copy,.joki-continue{width:100%;margin-top:12px;padding:16px;border:1px solid #b68cff;border-radius:15px;background:linear-gradient(100deg,#8c5bd2,#b37be9);color:#fff;font:800 15px system-ui;cursor:pointer}
+.joki-continue{background:linear-gradient(100deg,#8050c4,#b16ee3);box-shadow:0 6px 20px #9d62d844}
+@media(max-width:600px){.joki-checkout{padding:10px}.joki-checkout-box{padding:22px 16px 17px;border-radius:23px;max-height:94dvh}.joki-checkout-close{width:44px;height:44px}.joki-checkout-box h2{font-size:21px}.joki-format{padding:14px}}
+
 </style></head>
 <body>
 <header><nav class="wrap"><div class="logo">✦ YANX STORE</div><span class="nav-note">TOP UP GAME • JOKI KONTAK • JAPOST</span></nav></header>
@@ -965,13 +988,7 @@ footer{margin-bottom:0}
         <article class="joki-package-card"><b>Joki PERMANEN</b><p>Layanan Push Kontak permanen.</p><ul><li>Estimasi pengerjaan dikonfirmasi admin</li><li>Pesan langsung dari website</li><li>Pantau status pesanan</li></ul><strong>Rp10.000</strong><button type="button" class="joki-select" data-value="Permanen|Rp10.000">Pesan Paket <span>→</span></button></article>
       </div>
       <div class="tag">PEMESANAN JOKI KONTAK</div>
-      <form id="jokiForm" class="joki-form">
-        <label class="order-field">Nama Pembeli<input id="jokiName" name="buyerName" type="text" placeholder="Nama pembeli" required></label>
-        <label class="order-field">Nomor WhatsApp Pembeli<input id="jokiPhone" name="buyerPhone" type="tel" placeholder="Contoh: 081234567890" required></label>
-        <label class="order-field">Pilih Durasi Joki<select id="jokiMenu" required><option value="">-- Pilih durasi --</option><option value="1 Hari|Rp1.000">1 Hari — Rp1.000</option><option value="2 Hari|Rp2.000">2 Hari — Rp2.000</option><option value="3 Hari|Rp4.000">3 Hari — Rp4.000</option><option value="4 Hari|Rp5.000">4 Hari — Rp5.000</option><option value="1 Minggu|Rp15.000">1 Minggu — Rp15.000</option><option value="Permanen|Rp10.000">Permanen — Rp10.000</option></select></label>
-        <p class="estimate-note"><b>Estimasi pengerjaan:</b> akan dikonfirmasi admin setelah data dan pesanan diperiksa.</p>
-        <button type="submit" class="btn order-submit">PESAN JOKI KONTAK</button>
-      </form>
+      <p class="muted">Tekan <b>Pesan Paket</b> pada durasi pilihan untuk melengkapi data pemesanan.</p>
       <div class="status-check">
         <div class="tag">CEK STATUS PESANAN</div>
         <p class="muted">Masukkan kode pesanan yang diberikan admin.</p>
@@ -1003,6 +1020,28 @@ footer{margin-bottom:0}
 </div></section>
 
 
+
+<div id="jokiCheckout" class="joki-checkout" aria-hidden="true">
+  <section class="joki-checkout-box" role="dialog" aria-modal="true" aria-labelledby="jokiCheckoutTitle">
+    <button type="button" class="joki-checkout-close" id="closeJokiCheckout" aria-label="Tutup">×</button>
+    <h2 id="jokiCheckoutTitle">📋 Lengkapi Data</h2>
+    <p class="joki-checkout-sub">Silakan isi data berikut sebelum melanjutkan pembayaran</p>
+    <div class="joki-summary"><span>Ringkasan Pesanan</span><b id="jokiSummaryName">JOKI 1 HARI</b><strong id="jokiSummaryPrice">Rp1.000</strong></div>
+    <form id="jokiCheckoutForm">
+      <div class="joki-section-label">DATA PEMESAN</div>
+      <label class="joki-checkout-field">Nama JB Kamu<input id="jokiCheckoutName" type="text" placeholder="Masukkan nama JB / store kamu" required></label>
+      <label class="joki-checkout-field">Nomor WhatsApp<input id="jokiCheckoutPhone" type="tel" inputmode="tel" placeholder="Contoh: 08xxxxxxxxxx" required></label>
+      <small class="joki-phone-note">Nomor akan otomatis diubah ke format +62 / wa.me</small>
+      <div class="joki-format">
+        <b>📋 Format Kamu</b>
+        <p>Simpan Dan Salin Format Kamu Untuk di kirimkan ke admin</p>
+        <div id="jokiFormatText" class="joki-format-text">SV BUYER SULTAN YANX 🔥<br><br>SV ; [Nama JB]<br>wa.me/62[Nomor Wa]<br><br>#NAMBAH VIEW SW + KONTAK + SELLER + BUYER + DLL 🌟🌈</div>
+        <button type="button" id="copyJokiFormat" class="joki-copy">Salin Format　▢</button>
+      </div>
+      <button type="submit" class="joki-continue">Lanjut ke Pembayaran　→</button>
+    </form>
+  </section>
+</div>
 <div id="orderModal" class="order-modal" aria-hidden="true">
   <div class="order-box">
     <button type="button" class="order-close" id="closeOrder" aria-label="Tutup">×</button>
@@ -1018,34 +1057,45 @@ footer{margin-bottom:0}
 <footer><div class="wrap">© <span id="year"></span> YANX STORE · <a class="wa" href="https://wa.me/6285196322613" aria-label="Chat Admin">Chat Admin</a></div></footer>
 
 <script>
-// Tombol paket Joki Kontak memilih durasi lalu membawa pembeli ke form.
-document.querySelectorAll('#jokiSection .joki-select').forEach((button) => {
-  button.addEventListener('click', () => {
-    const select = document.getElementById('jokiMenu');
-    const form = document.getElementById('jokiForm');
-    if (!select || !form) return;
-    select.value = button.dataset.value || '';
-    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
+// Checkout modal Joki Kontak: data, format salin, lalu chat admin untuk pembayaran.
+let selectedJoki = { menu: '1 Hari', price: 'Rp1.000' };
+const jokiModal = document.getElementById('jokiCheckout');
+const jokiFormat = () => {
+  const name = document.getElementById('jokiCheckoutName').value.trim() || '[Nama JB]';
+  const raw = document.getElementById('jokiCheckoutPhone').value.trim();
+  const digits = raw.replace(/[^0-9]/g,'');
+  const wa = digits ? (digits.startsWith('62') ? digits : digits.startsWith('0') ? '62'+digits.slice(1) : '62'+digits) : '62[Nomor Wa]';
+  return 'SV BUYER SULTAN YANX 🔥\n\nSV ; '+name+'\nwa.me/'+wa+'\n\n#NAMBAH VIEW SW + KONTAK + SELLER + BUYER + DLL 🌟🌈';
+};
+const updateJokiFormat = () => { document.getElementById('jokiFormatText').textContent = jokiFormat(); };
+document.querySelectorAll('#jokiSection .joki-select').forEach(button => button.addEventListener('click',()=>{
+  const parts=(button.dataset.value||'1 Hari|Rp1.000').split('|');
+  selectedJoki={menu:parts[0],price:parts[1]};
+  document.getElementById('jokiSummaryName').textContent='JOKI '+selectedJoki.menu.toUpperCase();
+  document.getElementById('jokiSummaryPrice').textContent=selectedJoki.price;
+  jokiModal.classList.add('show');jokiModal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';updateJokiFormat();
+}));
+document.getElementById('closeJokiCheckout').addEventListener('click',()=>{
+  jokiModal.classList.remove('show');jokiModal.setAttribute('aria-hidden','true');document.body.style.overflow='';
 });
-document.getElementById('jokiForm')?.addEventListener('submit', (event) => {
+jokiModal.addEventListener('click',e=>{if(e.target===jokiModal){jokiModal.classList.remove('show');jokiModal.setAttribute('aria-hidden','true');document.body.style.overflow='';}});
+document.getElementById('jokiCheckoutName').addEventListener('input',updateJokiFormat);
+document.getElementById('jokiCheckoutPhone').addEventListener('input',updateJokiFormat);
+document.getElementById('copyJokiFormat').addEventListener('click',async()=>{
+  updateJokiFormat();const value=jokiFormat();const button=document.getElementById('copyJokiFormat');
+  try{await navigator.clipboard.writeText(value);button.textContent='Format Berhasil Disalin ✓';}
+  catch(e){const area=document.createElement('textarea');area.value=value;document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();button.textContent='Format Disalin ✓';}
+});
+document.getElementById('jokiCheckoutForm').addEventListener('submit',event=>{
   event.preventDefault();
-  const selected = document.getElementById('jokiMenu').value;
-  if (!selected) { alert('Pilih menu Joki Kontak terlebih dahulu.'); return; }
-  const [menu, price] = selected.split('|');
-  const buyerName = document.getElementById('jokiName').value.trim();
-  const buyerPhone = document.getElementById('jokiPhone').value.trim();
-  const digits = buyerPhone.replace(/[^0-9]/g, '');
-  const waNumber = digits.startsWith('62') ? digits : digits.startsWith('0') ? '62' + digits.slice(1) : '62' + digits;
-  if (!buyerName || !buyerPhone) { alert('Isi nama dan nomor WhatsApp pembeli terlebih dahulu.'); return; }
-  const message = 'Halo Admin YANX STORE, saya ingin membeli Joki Kontak.\n\n' +
-    'Menu dibeli: ' + menu + '\n' +
-    'Harga: ' + price + '\n\n' +
-    '📢𝗦𝗩 𝗕𝗨𝗬𝗘𝗥 𝗙𝗥𝗘𝗦𝗛 𝗬𝗔𝗡𝗫\n\n' +
-    '𝗦𝗩 : ' + buyerName + '\n' +
-    '𝗡𝗢𝗠𝗢𝗥 𝗦𝗧𝗢𝗥𝗘 : wa.me/' + waNumber + '\n\n' +
-    '#𝗡𝗔𝗠𝗕𝗔𝗛 𝗩𝗜𝗘𝗪 𝗦𝗪 + 𝗞𝗢𝗡𝗧𝗔𝗞 + 𝗕𝗨𝗬𝗘𝗥 + 𝗦𝗘𝗟𝗘𝗥 + 𝗗𝗟𝗟';
-  window.location.href = 'https://wa.me/6285196322613?text=' + encodeURIComponent(message);
+  const name=document.getElementById('jokiCheckoutName').value.trim();
+  const raw=document.getElementById('jokiCheckoutPhone').value.trim();
+  const digits=raw.replace(/[^0-9]/g,'');
+  if(!name||digits.length<8){alert('Isi nama JB dan nomor WhatsApp yang valid.');return;}
+  const wa=digits.startsWith('62')?digits:digits.startsWith('0')?'62'+digits.slice(1):'62'+digits;
+  const message='Halo Admin YANX STORE, saya ingin melanjutkan pembayaran Joki Kontak.\n\nPaket: '+selectedJoki.menu+'\nHarga: '+selectedJoki.price+'\nNama JB: '+name+'\nNomor WhatsApp: wa.me/'+wa+'\n\n'+jokiFormat()+'\n\nMohon kirim instruksi pembayaran.';
+  window.open('https://wa.me/6285196322613?text='+encodeURIComponent(message),'_blank');
 });
 document.querySelectorAll('.topup').forEach(group => {
   const game = group.dataset.game;
