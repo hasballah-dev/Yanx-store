@@ -961,6 +961,25 @@ footer{margin-bottom:0}
 .joki-continue{background:linear-gradient(100deg,#8050c4,#b16ee3);box-shadow:0 6px 20px #9d62d844}
 @media(max-width:600px){.joki-checkout{padding:10px}.joki-checkout-box{padding:22px 16px 17px;border-radius:23px;max-height:94dvh}.joki-checkout-close{width:44px;height:44px}.joki-checkout-box h2{font-size:21px}.joki-format{padding:14px}}
 
+
+/* Palet ungu untuk seluruh pilihan paket Joki Kontak */
+#jokiSection{background:#171126;border-color:#594477}
+#jokiSection>.joki-template{background:#171126}
+#jokiSection .joki-page-heading h2{color:#f7efff}
+#jokiSection .joki-page-heading p{color:#b9abc9}
+#jokiSection .joki-template>.tag{color:#c6a2ff}
+#jokiSection .joki-package-card{border-color:#594477;background:linear-gradient(145deg,#2a2040,#1e1731);color:#f7efff}
+#jokiSection .joki-package-card>b{color:#f7efff}
+#jokiSection .joki-package-card>p,#jokiSection .joki-package-card ul{color:#c7bad7}
+#jokiSection .joki-package-card li:before{color:#c49aff}
+#jokiSection .joki-package-card>strong{color:#d5adff}
+#jokiSection .joki-select{border-color:#c6a2ff;background:linear-gradient(100deg,#8050c4,#b16ee3);color:#fff}
+#jokiSection .joki-template .joki-form{border-color:#594477;background:#211832}
+#jokiSection .joki-form .order-field{color:#d8c5f3}
+#jokiSection .joki-form input,#jokiSection .joki-form select{background:#100c1b;border-color:#594477;color:#fff}
+#jokiSection .joki-form .order-submit{background:linear-gradient(100deg,#8050c4,#b16ee3);color:#fff}
+#jokiSection .estimate-note{color:#c7bad7}
+
 </style></head>
 <body>
 <header><nav class="wrap"><div class="logo">✦ YANX STORE</div><span class="nav-note">TOP UP GAME • JOKI KONTAK • JAPOST</span></nav></header>
@@ -989,15 +1008,6 @@ footer{margin-bottom:0}
       </div>
       <div class="tag">PEMESANAN JOKI KONTAK</div>
       <p class="muted">Tekan <b>Pesan Paket</b> pada durasi pilihan untuk melengkapi data pemesanan.</p>
-      <div class="status-check">
-        <div class="tag">CEK STATUS PESANAN</div>
-        <p class="muted">Masukkan kode pesanan yang diberikan admin.</p>
-        <form id="jokiStatusForm" class="joki-form">
-          <label class="order-field">Kode Pesanan<input id="jokiOrderCode" type="text" placeholder="Contoh: YANX-001" required></label>
-          <label class="order-field">Nomor WhatsApp<input id="jokiStatusPhone" type="tel" placeholder="Nomor WhatsApp pembeli" required></label>
-          <button type="submit" class="btn order-submit">TANYAKAN STATUS KE ADMIN</button>
-        </form>
-      </div>
     </div>
   </details>
   <details class="category service-hub" id="japostSection">
@@ -1156,13 +1166,6 @@ document.querySelectorAll('.topup').forEach(group => {
   });
 });
 
-document.getElementById('jokiStatusForm')?.addEventListener('submit',(event)=>{
-  event.preventDefault();
-  const code=document.getElementById('jokiOrderCode').value.trim();
-  const phone=document.getElementById('jokiStatusPhone').value.trim();
-  const message='Halo Admin YANX Store, saya ingin cek status pesanan Joki Kontak.\\nKode pesanan: '+code+'\\nNomor WhatsApp: '+phone;
-  window.location.href='https://wa.me/6285196322613?text='+encodeURIComponent(message);
-});
 </script>
 <script>document.querySelectorAll('.bottom-nav a').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.bottom-nav a').forEach(item=>item.classList.remove('active'));link.classList.add('active');const target=document.querySelector(link.getAttribute('href'));if(target?.matches('details'))target.open=true;}));\ndocument.querySelectorAll('.bottom-nav a').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.bottom-nav a').forEach(item=>item.classList.remove('active'));link.classList.add('active');const target=document.querySelector(link.getAttribute('href'));if(target?.matches('details'))target.open=true;}));
 document.getElementById('year').textContent=new Date().getFullYear()
