@@ -1180,7 +1180,7 @@ document.getElementById('japostForm')?.addEventListener('submit', async (event) 
         reader.readAsDataURL(imageFile);
       });
     }
-    const response = await fetch('https://yanx-store-japost-api.onrender.com/api/japost', {
+    const response = await fetch('https://yanx-store.ikhyanu11.workers.dev/api/japost', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
