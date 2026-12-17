@@ -1272,6 +1272,14 @@ body:has(.topup[open]) .inline-order .order-submit{
  body:has(.topup[open]) .inline-order .price-item b{font-size:15px!important}
 }
 
+
+body:has(.topup[open]) .topup-nominal-heading{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ margin:26px 20px 14px;color:#f4b7ff;
+}
+body:has(.topup[open]) .topup-nominal-heading b{font-size:15px;letter-spacing:1px}
+body:has(.topup[open]) .topup-nominal-heading span{font-size:12px;color:#d7c8ed}
+
 </style></head>
 <body>
 <header><nav class="wrap"><div class="logo">✦ YANX STORE</div><span class="nav-note">TOP UP GAME • JOKI KONTAK • JAPOST</span></nav></header>
@@ -1427,7 +1435,7 @@ document.querySelectorAll('.topup').forEach(group => {
   submit.disabled = true; submit.style.opacity = '.5';
   panel.appendChild(submit);
   const priceList = group.querySelector('.price-list');
-  if(priceList){priceList.parentElement.removeChild(priceList);panel.appendChild(priceList);}
+  if(priceList){priceList.parentElement.removeChild(priceList);const nominal=document.createElement('div');nominal.className='topup-nominal-heading';nominal.innerHTML='<b>2. PILIH NOMINAL</b><span>Ketuk untuk lanjut bayar</span>';panel.appendChild(nominal);panel.appendChild(priceList);}
   group.querySelector('summary').after(panel);
   let selected = null;
   priceList.querySelectorAll('a').forEach(link => {
