@@ -1,32 +1,39 @@
-# Setup Cloudflare Workers — JAPOST YANX STORE
+# JAPOST YANX STORE — Cloudflare Worker
 
-## File yang sudah disiapkan
-- `worker.js`: API JAPOST Cloudflare Workers.
-- `wrangler.toml`: nama Worker dan konfigurasi dasar.
+Worker yang dipakai website:
+- Nama Worker: `yanx-store`
+- URL API: `https://yanx-store.ikhyanu11.workers.dev/api/japost`
+- File sumber: `worker.js` di repository ini.
 
-## Deploy gratis
-1. Masuk ke https://dash.cloudflare.com/ lalu buka **Workers & Pages**.
-2. Pilih **Create application** → **Import a repository** / **Connect GitHub**.
-3. Izinkan Cloudflare mengakses repository **hasballah-dev/Yanx-store**.
-4. Pilih branch **main**. Pastikan konfigurasi memakai `wrangler.toml` di root repository, lalu deploy Worker bernama `yanx-store-japost-api`.
-5. Setelah deploy, Cloudflare memberikan alamat `https://...workers.dev`. Simpan alamat itu.
+## Memperbarui Worker yang SUDAH ADA
+Jangan membuat Worker baru dan jangan deploy dengan nama lain.
+Perubahan file di GitHub/repository **tidak otomatis memperbarui Worker** kecuali integrasi deployment memang sudah disiapkan.
 
-## Rahasia WhatsApp (jangan dimasukkan ke GitHub)
-Di pengaturan Worker, buka **Settings → Variables and Secrets** lalu tambahkan sebagai **Secret**:
-- `WHATSAPP_ACCESS_TOKEN` — token akses WhatsApp Cloud API dari Meta.
-- `WHATSAPP_PHONE_NUMBER_ID` — Phone Number ID dari WhatsApp Cloud API.
+Untuk memasang kode terbaru pada Worker yang sudah ada:
+1. Buka Cloudflare Dashboard → Workers & Pages → `yanx-store`.
+2. Buka editor kode Worker.
+3. Ganti isi kode dengan isi file `worker.js` dari repository ini.
+4. Klik Deploy.
 
-Variabel non-rahasia sudah disediakan di `wrangler.toml`:
-- Admin: `6285196322613`
-- API version: `v25.0`
-- Template gambar: `japost_yanx_image`
-- Template teks: `japost_yanx_text`
-- Bahasa template: `id`
+## Secrets produksi
+Di Worker `yanx-store`, buka Settings → Variables and Secrets. Pada environment Production, pastikan dua item berikut tersimpan sebagai **Secret**:
+- `WHATSAPP_ACCESS_TOKEN`
+- `WHATSAPP_PHONE_NUMBER_ID`
 
-## Penting sebelum JAPOST aktif
-1. Di Meta WhatsApp Manager, buat dan tunggu persetujuan template `japost_yanx_image` dengan header IMAGE dan satu variabel BODY `{{1}}`.
-2. Buat template `japost_yanx_text` dengan satu variabel BODY `{{1}}`.
-3. Pastikan nomor Admin `6285196322613` dapat menerima pesan dari nomor WhatsApp Cloud API.
-4. Setelah Worker berhasil deploy, alamat `workers.dev` perlu dipasang ke URL fetch pada `index.html`. Jangan mengira API sudah aktif sebelum tes kirim berhasil.
+Jangan pernah menaruh nilai token di GitHub atau mengirimkannya lewat chat.
 
-**Jangan kirim token rahasia ke chat atau simpan token di file GitHub.**
+## Pemeriksaan
+Buka `https://yanx-store.ikhyanu11.workers.dev/`.
+Respons pemeriksaan harus menunjukkan:
+- `secrets.accessToken: true`
+- `secrets.phoneNumberId: true`
+
+Jika salah satunya `false`, Worker produksi yang sedang berjalan belum menerima Secret tersebut. Mengubah file GitHub saja tidak memperbaikinya.
+
+## Syarat pengiriman WhatsApp
+WhatsApp Cloud API juga harus memiliki template yang sudah disetujui:
+- `japost_yanx_image`: header IMAGE dan satu parameter BODY.
+- `japost_yanx_text`: satu parameter BODY.
+- Bahasa template: `id`.
+
+Nomor tujuan Admin sudah ditetapkan di Worker: `6285196322613`.
