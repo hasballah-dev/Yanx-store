@@ -1015,6 +1015,38 @@ footer{margin-bottom:0}
 }
 
 
+
+/* Tampilan Joki Kontak mengikuti referensi video, dengan tema ungu YANX */
+body:has(#jokiSection[open]) .announcement,
+body:has(#jokiSection[open]) .hero,
+body:has(#jokiSection[open]) #layanan>h2,
+body:has(#jokiSection[open]) #layanan>p.muted,
+body:has(#jokiSection[open]) #japostSection,
+body:has(#jokiSection[open]) #topupSection,
+body:has(#jokiSection[open]) .contact-tile{display:none!important}
+body:has(#jokiSection[open]) main.wrap{width:min(760px,94%)}
+body:has(#jokiSection[open]) #layanan{padding-top:12px}
+body:has(#jokiSection[open]) .category-list.service-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;margin-top:0!important}
+body:has(#jokiSection[open]) #jokiSection{grid-column:1/-1;width:100%;border:0;border-radius:0;background:transparent;box-shadow:none;transform:none}
+body:has(#jokiSection[open]) #jokiSection>summary{display:none!important}
+body:has(#jokiSection[open]) #jokiSection>.joki-template{display:block!important;margin:0;padding:0 0 18px!important;border:0;border-radius:0;background:transparent}
+body:has(#jokiSection[open]) #jokiSection .joki-page-heading{padding:10px 0 20px}
+body:has(#jokiSection[open]) #jokiSection .joki-package-list{display:flex!important;flex-direction:column!important;gap:12px!important}
+body:has(#jokiSection[open]) #jokiSection .joki-package-card{width:100%;padding:17px;border:1px solid #624b83;border-radius:15px;background:linear-gradient(145deg,#251b3b,#171126);color:#f7efff;box-shadow:0 5px 18px #0004}
+body:has(#jokiSection[open]) #jokiSection .joki-package-card>b{color:#fff;font-size:17px}
+body:has(#jokiSection[open]) #jokiSection .joki-package-card>p,
+body:has(#jokiSection[open]) #jokiSection .joki-package-card ul{color:#c9bddb}
+body:has(#jokiSection[open]) #jokiSection .joki-package-card li:before{color:#c6a2ff}
+body:has(#jokiSection[open]) #jokiSection .joki-package-card>strong{color:#d6b5ff!important;font-size:23px}
+body:has(#jokiSection[open]) #jokiSection .joki-select{width:100%;border:1px solid #c6a2ff;background:linear-gradient(100deg,#8050c4,#ad78e8);color:#fff;border-radius:11px;box-shadow:0 5px 16px #9d62d833}
+body:has(#jokiSection[open]) #jokiSection .joki-template>.tag{color:#c6a2ff}
+body:has(#jokiSection[open]) .bottom-nav{display:grid!important}
+@media(max-width:600px){
+ body:has(#jokiSection[open]) main.wrap{width:94%}
+ body:has(#jokiSection[open]) #jokiSection>.joki-template{padding:0 0 22px!important}
+ body:has(#jokiSection[open]) #jokiSection .joki-package-card{padding:15px}
+}
+
 </style></head>
 <body>
 <header><nav class="wrap"><div class="logo">✦ YANX STORE</div><span class="nav-note">TOP UP GAME • JOKI KONTAK • JAPOST</span></nav></header>
