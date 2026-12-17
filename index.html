@@ -1100,6 +1100,24 @@ body:has(#jokiSection[open]) .bottom-nav{display:grid!important}
  body:has(#jokiSection[open]) #jokiSection .joki-package-card{padding:15px}
 }
 
+
+/* Kembali ke menu utama tanpa menutup website + kartu game berbentuk kotak */
+.service-back-home{display:flex;align-items:center;gap:9px;width:100%;margin:0 0 16px;padding:12px 15px;border:1px solid #7655a0;border-radius:12px;background:linear-gradient(110deg,#8050c4,#ad78e8);color:#fff;font:800 14px system-ui;cursor:pointer}
+body:has(#topupSection[open]) #topupSection>.game-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+body:has(#topupSection[open]) #topupSection .game-list>.category{min-width:0;align-self:start;border:1px solid #624b83;border-radius:16px;background:linear-gradient(145deg,#251b3b,#171126);overflow:hidden}
+body:has(#topupSection[open]) #topupSection .game-list>.category>summary{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:space-between;gap:8px;min-height:150px;padding:12px;aspect-ratio:1/1!important}
+body:has(#topupSection[open]) #topupSection .game-list>.category .category-art{width:100%!important;min-height:0!important;height:auto!important;flex:1 1 auto!important;border-radius:12px;background:#211735}
+body:has(#topupSection[open]) #topupSection .game-list>.category .category-art img{max-width:88%;max-height:92px}
+body:has(#topupSection[open]) #topupSection .game-list>.category .category-label{width:100%;flex:0 0 auto!important;min-height:44px!important;padding:8px!important;text-align:center;font-size:12px!important}
+body:has(#topupSection[open]) #topupSection .game-list>.category .category-label span:last-child{font-size:9px!important}
+body:has(#topupSection[open]) #topupSection .game-list>.category[open]{grid-column:1/-1}
+body:has(#topupSection[open]) #topupSection .game-list>.category .price-list{grid-column:1/-1;display:grid!important;grid-template-columns:1fr!important;padding:0 12px 14px!important}
+@media(max-width:600px){
+ body:has(#topupSection[open]) #topupSection>.game-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ body:has(#topupSection[open]) #topupSection .game-list>.category>summary{min-height:130px;padding:9px}
+ body:has(#topupSection[open]) #topupSection .game-list>.category .category-label{font-size:10px!important}
+}
+
 </style></head>
 <body>
 <header><nav class="wrap"><div class="logo">✦ YANX STORE</div><span class="nav-note">TOP UP GAME • JOKI KONTAK • JAPOST</span></nav></header>
@@ -1322,4 +1340,37 @@ document.getElementById('year').textContent=new Date().getFullYear()
     </div>
   </div>
 </section>
+
+<script>
+/* Tombol kembali dan tombol Back Android mengembalikan ke menu utama */
+(() => {
+ const ids=['jokiSection','japostSection','topupSection'];
+ const closeServices=()=>{
+  ids.forEach(id=>{
+   const el=document.getElementById(id);
+   if(el){el.open=false;el.querySelectorAll('.game-list details[open]').forEach(d=>d.open=false);}
+  });
+  const layanan=document.getElementById('layanan');
+  if(layanan) window.scrollTo({top:Math.max(0,layanan.getBoundingClientRect().top+window.scrollY-12),behavior:'smooth'});
+ };
+ ids.forEach(id=>{
+  const el=document.getElementById(id);
+  if(!el)return;
+  const panel=el.querySelector(':scope > .joki-template, :scope > .japost-wrap, :scope > .game-list');
+  if(!panel)return;
+  const back=document.createElement('button');
+  back.type='button';back.className='service-back-home';back.textContent='← KEMBALI KE MENU UTAMA';
+  back.addEventListener('click',()=>{
+   if(history.state && history.state.yanxService){history.back();}
+   else closeServices();
+  });
+  panel.prepend(back);
+  el.querySelector(':scope > summary')?.addEventListener('click',()=>{
+   if(!el.open) history.pushState({yanxService:id},'',location.pathname+location.search+'#'+id);
+  });
+ });
+ window.addEventListener('popstate',()=>closeServices());
+})();
+</script>
+
 </body></html>
