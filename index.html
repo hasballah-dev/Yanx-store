@@ -1190,6 +1190,88 @@ body:has(#topupSection[open]) .topup-page-heading p{
  body:has(#topupSection[open]) .topup-page-heading p{font-size:14px!important}
 }
 
+
+/* Checkout Top Up: panel layar penuh bergaya Data Top Up, tanpa kolom WhatsApp */
+body:has(.topup[open]){overflow:hidden!important}
+body:has(.topup[open])::before{
+ content:"";position:fixed;inset:0;z-index:105;
+ background:linear-gradient(180deg,rgba(13,5,31,.30),rgba(12,5,28,.82)),url("https://image.cdn2.seaart.me/2024-07-31/cqkqcgte878c73a095ng/b8fad821b130ec34c9820baa6e2aa681_high.webp") center 22%/cover no-repeat;
+}
+body:has(.topup[open]) .inline-order{
+ display:block!important;position:fixed!important;z-index:110!important;
+ inset:7vh 5vw 3vh!important;width:auto!important;max-width:680px!important;
+ margin:auto!important;padding:0 0 22px!important;overflow-y:auto!important;
+ border:1px solid #8754d8!important;border-radius:26px!important;
+ background:linear-gradient(180deg,rgba(52,24,105,.94),rgba(21,10,51,.97))!important;
+ box-shadow:0 0 50px #9b55ff66!important;color:#fff!important;
+ scrollbar-width:thin;scrollbar-color:#9b6ce2 #25133f;
+}
+body:has(.topup[open]) .topup-data-header{
+ position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:14px;
+ padding:20px 18px;background:linear-gradient(110deg,rgba(48,22,104,.98),rgba(33,17,77,.98));
+ border-bottom:1px solid #8d5bd655;border-radius:25px 25px 0 0;
+}
+body:has(.topup[open]) .topup-data-icon{
+ display:grid;place-items:center;flex:0 0 64px;height:64px;border-radius:19px;
+ background:linear-gradient(135deg,#ed7ce4,#8e7aff);font-size:30px;
+ box-shadow:0 0 22px #d36bff66;
+}
+body:has(.topup[open]) .topup-data-heading{min-width:0;flex:1}
+body:has(.topup[open]) .topup-data-heading b{display:block;font-size:22px;font-weight:950;color:#fff}
+body:has(.topup[open]) .topup-data-heading small{display:block;margin-top:5px;color:#d9c9f6;font-size:14px}
+body:has(.topup[open]) .topup-data-close{
+ flex:0 0 48px;height:48px;border:1px solid #9d77d966;border-radius:14px;
+ background:#55338a;color:#fff;font-size:27px;cursor:pointer;
+}
+body:has(.topup[open]) .inline-order>.tag,
+body:has(.topup[open]) .inline-order>h3,
+body:has(.topup[open]) .inline-order>p.muted{margin-left:20px!important;margin-right:20px!important}
+body:has(.topup[open]) .inline-order>.tag{display:block;margin-top:22px!important;color:#dca3ff!important;font-size:13px}
+body:has(.topup[open]) .inline-order>h3{margin-top:8px!important;color:#fff!important;font-size:19px}
+body:has(.topup[open]) .inline-order>.muted{color:#d6c8ee!important}
+body:has(.topup[open]) .inline-order .order-field{
+ display:block;margin:16px 20px!important;color:#e6d6ff!important;font-size:15px!important;font-weight:850!important;
+}
+body:has(.topup[open]) .inline-order .order-field input{
+ box-sizing:border-box;width:100%;margin-top:10px;padding:17px 16px!important;
+ border:1px solid #60458f!important;border-radius:16px!important;
+ background:rgba(19,8,45,.88)!important;color:#fff!important;font-size:16px!important;
+}
+body:has(.topup[open]) .inline-order .order-field input::placeholder{color:#a995c8}
+body:has(.topup[open]) .inline-order .chosen-product{
+ margin:22px 20px 12px!important;padding:0!important;color:#f1b7ff!important;font-weight:850;
+}
+body:has(.topup[open]) .inline-order .price-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+body:has(.topup[open]) .inline-order .price-item{
+ min-height:105px;padding:16px!important;border:1px solid #624b9b!important;
+ border-radius:20px!important;background:linear-gradient(145deg,#45317e,#28215c)!important;
+ box-shadow:0 5px 14px #09051c55!important;
+}
+body:has(.topup[open]) .inline-order .price-item a{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ justify-content:center!important;gap:6px!important;color:#fff!important;text-decoration:none!important;
+}
+body:has(.topup[open]) .inline-order .price-item a:before{content:"💎";font-size:25px}
+body:has(.topup[open]) .inline-order .price-item span{font-size:16px!important;font-weight:900!important}
+body:has(.topup[open]) .inline-order .price-item b{font-size:17px!important;color:#ffc1e9!important}
+body:has(.topup[open]) .inline-order .order-submit{
+ display:block;margin:18px 20px 0!important;width:calc(100% - 40px)!important;
+ padding:16px!important;border-radius:15px!important;
+ background:linear-gradient(100deg,#e45bc5,#9d82ff)!important;color:white!important;
+ font-weight:950!important;
+}
+@media(max-width:600px){
+ body:has(.topup[open]) .inline-order{inset:5vh 4vw 2vh!important;max-width:none!important;border-radius:24px!important}
+ body:has(.topup[open]) .topup-data-header{padding:16px 14px}
+ body:has(.topup[open]) .topup-data-icon{flex-basis:60px;height:60px}
+ body:has(.topup[open]) .topup-data-heading b{font-size:20px}
+ body:has(.topup[open]) .topup-data-heading small{font-size:13px}
+ body:has(.topup[open]) .inline-order .price-list{gap:10px!important}
+ body:has(.topup[open]) .inline-order .price-item{min-height:100px;padding:14px!important}
+ body:has(.topup[open]) .inline-order .price-item span{font-size:14px!important}
+ body:has(.topup[open]) .inline-order .price-item b{font-size:15px!important}
+}
+
 </style></head>
 <body>
 <header><nav class="wrap"><div class="logo">✦ YANX STORE</div><span class="nav-note">TOP UP GAME • JOKI KONTAK • JAPOST</span></nav></header>
@@ -1321,7 +1403,8 @@ document.querySelectorAll('.topup').forEach(group => {
   const game = group.dataset.game;
   const panel = document.createElement('section');
   panel.className = 'inline-order';
-  panel.innerHTML = '<div class="tag">DATA PEMBELI</div><h3>Masukkan ID Pemain</h3><p class="muted">Isi ID terlebih dahulu, lalu pilih nominal top up di bawah.</p>';
+  panel.innerHTML = '<div class="topup-data-header"><div class="topup-data-icon">🎮</div><div class="topup-data-heading"><b>Data Top Up</b><small>'+game+' — masukkan data akun</small></div><button type="button" class="topup-data-close" aria-label="Tutup">×</button></div><div class="tag">1. DATA PEMAIN</div><h3>Masukkan ID Player</h3><p class="muted">Isi ID akun game dengan benar.</p>';
+  panel.querySelector('.topup-data-close').addEventListener('click',()=>{group.open=false;document.body.style.overflow='';});
   const fields = game === 'Mobile Legends'
     ? [['userId','User ID Mobile Legends'],['zoneId','Zone ID Mobile Legends']]
     : [['playerId', game === 'PUBG Mobile' ? 'Character ID PUBG Mobile' : 'Player ID ' + game]];
@@ -1344,6 +1427,7 @@ document.querySelectorAll('.topup').forEach(group => {
   submit.disabled = true; submit.style.opacity = '.5';
   panel.appendChild(submit);
   const priceList = group.querySelector('.price-list');
+  if(priceList){priceList.parentElement.removeChild(priceList);panel.appendChild(priceList);}
   group.querySelector('summary').after(panel);
   let selected = null;
   priceList.querySelectorAll('a').forEach(link => {
