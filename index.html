@@ -980,6 +980,40 @@ footer{margin-bottom:0}
 #jokiSection .joki-form .order-submit{background:linear-gradient(100deg,#8050c4,#b16ee3);color:#fff}
 #jokiSection .estimate-note{color:#c7bad7}
 
+
+/* Panel menu layanan dibuka menyatu dengan alur halaman, bukan mengambang */
+.category-list.service-list>.service-hub,
+.category-list.service-list>.service-hub[open]{
+  position:static!important;float:none!important;transform:none!important;
+  inset:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
+  z-index:auto!important;overflow:visible!important;
+}
+.category-list.service-list>.service-hub[open]{
+  display:block!important;grid-column:1/-1!important;grid-row:auto!important;
+  width:100%!important;height:auto!important;max-height:none!important;
+  align-self:stretch!important;justify-self:stretch!important;
+}
+.category-list.service-list>.service-hub[open]>.joki-template,
+.category-list.service-list>.service-hub[open]>.japost-wrap,
+.category-list.service-list>.service-hub[open]>.game-list{
+  position:static!important;float:none!important;transform:none!important;
+  inset:auto!important;z-index:auto!important;display:block!important;
+  width:100%!important;max-width:none!important;height:auto!important;
+  max-height:none!important;box-sizing:border-box!important;
+}
+.category-list.service-list>.service-hub[open]>.game-list{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+}
+.category-list.service-list>.service-hub[open]>summary{
+  position:static!important;transform:none!important;z-index:auto!important;
+}
+@media(max-width:600px){
+  .category-list.service-list>.service-hub[open]>.game-list{
+    grid-template-columns:1fr!important;
+  }
+}
+
 </style></head>
 <body>
 <header><nav class="wrap"><div class="logo">✦ YANX STORE</div><span class="nav-note">TOP UP GAME • JOKI KONTAK • JAPOST</span></nav></header>
