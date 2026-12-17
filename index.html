@@ -911,6 +911,33 @@ footer{margin-bottom:0}
 .category-list.service-list>.service-hub[open]>.japost-wrap{display:block!important}
 .category-list.service-list>.contact-tile{display:block!important;grid-column:auto!important;width:100%!important;min-width:0!important;text-decoration:none!important;color:inherit!important}
 @media(max-width:600px){.category-list.service-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.category-list.service-list>.service-hub>summary{min-height:135px!important}}
+
+/* Desain halaman Joki Kontak mengikuti referensi; hanya berlaku di #jokiSection */
+#jokiSection{background:#071a16;border-color:#35564d}
+#jokiSection[open]{grid-column:1/-1}
+#jokiSection>.joki-template{margin:0;padding:clamp(16px,3vw,28px);border:0;border-radius:0;background:#071a16}
+#jokiSection .joki-page-heading{text-align:center;padding:10px 0 22px}
+#jokiSection .joki-page-heading h2{margin:0;color:#effff8;font-size:clamp(24px,4vw,34px)}
+#jokiSection .joki-page-heading p{margin:12px 0 0;color:#9bb7ad}
+#jokiSection .joki-template>.tag{margin:18px 0 12px;color:#8ce9c3}
+#jokiSection .joki-package-list{display:flex;flex-direction:column;gap:14px}
+#jokiSection .joki-package-card{padding:18px;border:1px solid #49675e;border-radius:20px;background:#183129;box-shadow:0 5px 18px #0002;color:#eafff5}
+#jokiSection .joki-package-card>b{display:block;font-size:18px;color:#f3fff9}
+#jokiSection .joki-package-card>p{margin:12px 0;color:#b4c9c0;line-height:1.5}
+#jokiSection .joki-package-card ul{list-style:none;padding:0;margin:12px 0 22px;display:grid;gap:12px;color:#b8cdc4}
+#jokiSection .joki-package-card li{display:flex;align-items:center;gap:10px}
+#jokiSection .joki-package-card li:before{content:"✓";color:#68e2b6;font-size:23px;font-weight:900}
+#jokiSection .joki-package-card li:first-child:before{content:"◷";font-size:24px}
+#jokiSection .joki-package-card>strong{display:block;margin:20px 0 16px;color:#8ce9c3;font-size:25px}
+#jokiSection .joki-select{width:100%;padding:15px 18px;border:1px solid #9bf5d4;border-radius:13px;background:linear-gradient(100deg,#49d9a5,#55dcae);color:#063a2b;font:800 16px system-ui;display:flex;align-items:center;justify-content:center;gap:18px;cursor:pointer}
+#jokiSection .joki-select span{font-size:24px;line-height:1}
+#jokiSection .joki-template .joki-form,#jokiSection .status-check{padding:18px;margin:18px 0;border:1px solid #49675e;border-radius:18px;background:#112820}
+#jokiSection .joki-form .order-field{color:#9be9c9}
+#jokiSection .joki-form input,#jokiSection .joki-form select{background:#0b1e18;border-color:#42675a}
+#jokiSection .joki-form .order-submit{background:linear-gradient(100deg,#49d9a5,#55dcae);color:#063a2b}
+#jokiSection .estimate-note{color:#bdd2c8}
+@media(max-width:600px){#jokiSection>.joki-template{padding:14px}#jokiSection .joki-package-card{padding:17px}#jokiSection .joki-package-card>strong{font-size:24px}}
+
 </style></head>
 <body>
 <header><nav class="wrap"><div class="logo">✦ YANX STORE</div><span class="nav-note">TOP UP GAME • JOKI KONTAK • JAPOST</span></nav></header>
@@ -925,13 +952,17 @@ footer{margin-bottom:0}
     <summary><div class="category-art logo-art hub-art"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="Logo WhatsApp" loading="lazy"></div><div class="category-label"><span>JOKI KONTAK</span><span>PILIH DURASI ＋</span></div></summary>
     <div class="joki-template">
       <div class="tag">PAKET & HARGA JOKI KONTAK</div>
-      <div class="joki-package-grid">
-        <div class="joki-package"><b>JOKI 1 HARI</b><strong>Rp1.000</strong><small>Layanan Push Kontak selama 1 hari</small></div>
-        <div class="joki-package"><b>JOKI 2 HARI</b><strong>Rp2.000</strong><small>Layanan Push Kontak selama 2 hari</small></div>
-        <div class="joki-package"><b>JOKI 3 HARI</b><strong>Rp4.000</strong><small>Layanan Push Kontak selama 3 hari</small></div>
-        <div class="joki-package"><b>JOKI 4 HARI</b><strong>Rp5.000</strong><small>Layanan Push Kontak selama 4 hari</small></div>
-        <div class="joki-package"><b>JOKI 1 MINGGU</b><strong>Rp15.000</strong><small>Layanan Push Kontak selama 7 hari</small></div>
-        <div class="joki-package"><b>JOKI PERMANEN</b><strong>Rp10.000</strong><small>Layanan Push Kontak permanen</small></div>
+      <div class="joki-page-heading">
+        <h2>HARGA JOKI CONTACT</h2>
+        <p>Pilih durasi yang kamu butuhkan</p>
+      </div>
+      <div class="joki-package-list">
+        <article class="joki-package-card"><b>Joki 1 HARI</b><p>Layanan Push Kontak selama 1 hari.</p><ul><li>Estimasi pengerjaan selama 1 Hari</li><li>Pesan langsung dari website</li><li>Pantau status pesanan</li></ul><strong>Rp1.000</strong><button type="button" class="joki-select" data-value="1 Hari|Rp1.000">Pesan Paket <span>→</span></button></article>
+        <article class="joki-package-card"><b>Joki 2 HARI</b><p>Layanan Push Kontak selama 2 hari.</p><ul><li>Estimasi pengerjaan selama 2 Hari</li><li>Pesan langsung dari website</li><li>Pantau status pesanan</li></ul><strong>Rp2.000</strong><button type="button" class="joki-select" data-value="2 Hari|Rp2.000">Pesan Paket <span>→</span></button></article>
+        <article class="joki-package-card"><b>Joki 3 HARI</b><p>Layanan Push Kontak selama 3 hari.</p><ul><li>Estimasi pengerjaan selama 3 Hari</li><li>Pesan langsung dari website</li><li>Pantau status pesanan</li></ul><strong>Rp4.000</strong><button type="button" class="joki-select" data-value="3 Hari|Rp4.000">Pesan Paket <span>→</span></button></article>
+        <article class="joki-package-card"><b>Joki 4 HARI</b><p>Layanan Push Kontak selama 4 hari.</p><ul><li>Estimasi pengerjaan selama 4 Hari</li><li>Pesan langsung dari website</li><li>Pantau status pesanan</li></ul><strong>Rp5.000</strong><button type="button" class="joki-select" data-value="4 Hari|Rp5.000">Pesan Paket <span>→</span></button></article>
+        <article class="joki-package-card"><b>Joki 1 MINGGU</b><p>Layanan Push Kontak selama 7 hari.</p><ul><li>Estimasi pengerjaan selama 7 Hari</li><li>Pesan langsung dari website</li><li>Pantau status pesanan</li></ul><strong>Rp15.000</strong><button type="button" class="joki-select" data-value="1 Minggu|Rp15.000">Pesan Paket <span>→</span></button></article>
+        <article class="joki-package-card"><b>Joki PERMANEN</b><p>Layanan Push Kontak permanen.</p><ul><li>Estimasi pengerjaan dikonfirmasi admin</li><li>Pesan langsung dari website</li><li>Pantau status pesanan</li></ul><strong>Rp10.000</strong><button type="button" class="joki-select" data-value="Permanen|Rp10.000">Pesan Paket <span>→</span></button></article>
       </div>
       <div class="tag">PEMESANAN JOKI KONTAK</div>
       <form id="jokiForm" class="joki-form">
@@ -987,17 +1018,13 @@ footer{margin-bottom:0}
 <footer><div class="wrap">© <span id="year"></span> YANX STORE · <a class="wa" href="https://wa.me/6285196322613" aria-label="Chat Admin">Chat Admin</a></div></footer>
 
 <script>
-// Klik nominal pada daftar harga Joki Kontak diarahkan ke form, bukan langsung ke WhatsApp.
-document.querySelectorAll('.joki-template + .price-list a').forEach((link) => {
-  link.addEventListener('click', (event) => {
-    event.preventDefault();
-    const menu = link.querySelector('span')?.textContent.trim() || '';
-    const price = link.querySelector('b')?.textContent.trim() || '';
+// Tombol paket Joki Kontak memilih durasi lalu membawa pembeli ke form.
+document.querySelectorAll('#jokiSection .joki-select').forEach((button) => {
+  button.addEventListener('click', () => {
     const select = document.getElementById('jokiMenu');
     const form = document.getElementById('jokiForm');
     if (!select || !form) return;
-    const option = Array.from(select.options).find((item) => item.value === menu + '|' + price);
-    if (option) select.value = option.value;
+    select.value = button.dataset.value || '';
     form.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 });
