@@ -1014,6 +1014,63 @@ footer{margin-bottom:0}
   }
 }
 
+
+/* FIX FINAL: panel layanan terbuka menyatu dalam alur halaman, tidak melayang */
+.category-list.service-list>.service-hub,
+.category-list.service-list>.service-hub:hover,
+.category-list.service-list>.service-hub[open]{
+  position:static!important;
+  float:none!important;
+  transform:none!important;
+  inset:auto!important;
+  z-index:auto!important;
+  grid-column:1/-1!important;
+  align-self:stretch!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  overflow:visible!important;
+}
+.category-list.service-list>.service-hub[open]{
+  display:block!important;
+}
+.category-list.service-list>.service-hub[open]>summary{
+  position:static!important;
+  transform:none!important;
+  width:100%!important;
+}
+.category-list.service-list>.service-hub[open]>.joki-template,
+.category-list.service-list>.service-hub[open]>.japost-wrap,
+.category-list.service-list>.service-hub[open]>.game-list{
+  position:static!important;
+  float:none!important;
+  transform:none!important;
+  inset:auto!important;
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+.category-list.service-list>.service-hub[open]>.game-list{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+  padding:12px!important;
+}
+.category-list.service-list>.service-hub[open] .topup,
+.category-list.service-list>.service-hub[open] .topup[open]{
+  position:static!important;
+  transform:none!important;
+  grid-column:1/-1!important;
+}
+@media(max-width:600px){
+  .category-list.service-list>.service-hub[open]>.game-list{
+    grid-template-columns:1fr!important;
+  }
+}
+
 </style></head>
 <body>
 <header><nav class="wrap"><div class="logo">✦ YANX STORE</div><span class="nav-note">TOP UP GAME • JOKI KONTAK • JAPOST</span></nav></header>
