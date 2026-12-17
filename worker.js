@@ -41,7 +41,7 @@ export default {
     }
 
     if (url.pathname === '/' && request.method === 'GET') {
-      return json({ ok: true, service: 'YANX STORE JAPOST API', platform: 'Cloudflare Workers' }, 200, origin);
+      return json({ ok: true, service: 'YANX STORE JAPOST API', platform: 'Cloudflare Workers', secrets: { accessToken: Boolean(env.WHATSAPP_ACCESS_TOKEN), phoneNumberId: Boolean(env.WHATSAPP_PHONE_NUMBER_ID) } }, 200, origin);
     }
 
     if (url.pathname !== '/api/japost') return json({ success: false, error: 'Endpoint tidak ditemukan.' }, 404, origin);
