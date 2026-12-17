@@ -1016,6 +1016,59 @@ footer{margin-bottom:0}
 
 
 
+
+/* Tampilan JAPOST dan TOP UP mengikuti halaman penuh Joki Kontak */
+body:has(#japostSection[open]) .announcement,
+body:has(#japostSection[open]) .hero,
+body:has(#japostSection[open]) #layanan>h2,
+body:has(#japostSection[open]) #layanan>p.muted,
+body:has(#japostSection[open]) #jokiSection,
+body:has(#japostSection[open]) #topupSection,
+body:has(#japostSection[open]) .contact-tile,
+body:has(#topupSection[open]) .announcement,
+body:has(#topupSection[open]) .hero,
+body:has(#topupSection[open]) #layanan>h2,
+body:has(#topupSection[open]) #layanan>p.muted,
+body:has(#topupSection[open]) #jokiSection,
+body:has(#topupSection[open]) #japostSection,
+body:has(#topupSection[open]) .contact-tile{display:none!important}
+body:has(#japostSection[open]) main.wrap,
+body:has(#topupSection[open]) main.wrap{width:min(760px,94%)}
+body:has(#japostSection[open]) #layanan,
+body:has(#topupSection[open]) #layanan{padding-top:12px}
+body:has(#japostSection[open]) .category-list.service-list,
+body:has(#topupSection[open]) .category-list.service-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;margin-top:0!important}
+body:has(#japostSection[open]) #japostSection,
+body:has(#topupSection[open]) #topupSection{grid-column:1/-1;width:100%;border:0;border-radius:0;background:transparent;box-shadow:none;transform:none}
+body:has(#japostSection[open]) #japostSection>summary,
+body:has(#topupSection[open]) #topupSection>summary{display:none!important}
+body:has(#japostSection[open]) #japostSection>.japost-wrap,
+body:has(#topupSection[open]) #topupSection>.game-list{display:block!important;margin:0;padding:0 0 22px!important;border:0;border-radius:0;background:transparent}
+body:has(#japostSection[open]) #japostSection .japost-wrap{padding:22px!important;border:1px solid #624b83;border-radius:18px;background:linear-gradient(145deg,#251b3b,#171126);color:#f7efff}
+body:has(#japostSection[open]) #japostSection .tag,
+body:has(#topupSection[open]) #topupSection .tag{color:#c6a2ff}
+body:has(#japostSection[open]) #japostSection .muted{color:#d0c3e2}
+body:has(#japostSection[open]) #japostSection .estimate-note{border-color:#624b83;background:#211735;color:#e6d8fa}
+body:has(#japostSection[open]) #japostSection .btn{background:linear-gradient(100deg,#8050c4,#ad78e8)!important;color:#fff!important;border:1px solid #c6a2ff}
+body:has(#topupSection[open]) #topupSection>.game-list{display:flex!important;flex-direction:column!important;gap:12px!important}
+body:has(#topupSection[open]) #topupSection .game-list>.category{width:100%;min-width:0;border:1px solid #624b83;border-radius:16px;background:linear-gradient(145deg,#251b3b,#171126);box-shadow:0 5px 18px #0004;overflow:hidden}
+body:has(#topupSection[open]) #topupSection .game-list>.category>summary{display:flex!important;flex-direction:row!important;align-items:center;gap:14px;aspect-ratio:auto!important;min-height:88px;padding:10px}
+body:has(#topupSection[open]) #topupSection .game-list>.category .category-art{flex:0 0 68px!important;width:68px;height:68px;min-height:68px!important;background:#211735;border-radius:12px}
+body:has(#topupSection[open]) #topupSection .game-list>.category .category-art img{max-width:90%;max-height:58px}
+body:has(#topupSection[open]) #topupSection .game-list>.category .category-label{flex:1;min-height:0!important;padding:8px!important;font-size:13px!important;color:#f7efff}
+body:has(#topupSection[open]) #topupSection .game-list>.category .category-label span:last-child{font-size:10px!important;color:#d7baff!important}
+body:has(#topupSection[open]) #topupSection .game-list>.category .price-list{display:grid!important;grid-template-columns:1fr!important;gap:8px;padding:0 12px 14px!important}
+body:has(#topupSection[open]) #topupSection .game-list>.category .price-item{background:#171126;border:1px solid #49375f;color:#f7efff}
+body:has(#topupSection[open]) #topupSection .game-list>.category .price-item b{color:#d6b5ff!important}
+body:has(#japostSection[open]) .bottom-nav,
+body:has(#topupSection[open]) .bottom-nav{display:grid!important}
+@media(max-width:600px){
+ body:has(#japostSection[open]) main.wrap,
+ body:has(#topupSection[open]) main.wrap{width:94%}
+ body:has(#japostSection[open]) #japostSection .japost-wrap{padding:17px!important}
+ body:has(#topupSection[open]) #topupSection .game-list>.category>summary{min-height:82px}
+}
+
 /* Tampilan Joki Kontak mengikuti referensi video, dengan tema ungu YANX */
 body:has(#jokiSection[open]) .announcement,
 body:has(#jokiSection[open]) .hero,
