@@ -1356,15 +1356,15 @@ body:has(.topup[open])::before{
   .hero.killua-hero{aspect-ratio:3/1!important;min-height:0!important;margin:14px auto 18px!important}
 }
 
-/* Pemutar musik YouTube YANX STORE */
-.yanx-music{position:fixed;left:14px;bottom:18px;z-index:70;width:210px;padding:10px;border:1px solid #b779ff88;border-radius:16px;background:linear-gradient(145deg,#24104bF2,#090d25F5);box-shadow:0 8px 28px #0009,0 0 18px #a855f744;backdrop-filter:blur(12px)}
-.yanx-music iframe{display:block;width:100%;height:112px;border:0;border-radius:10px;background:#080b1b}
-.yanx-music-title{font-size:12px;font-weight:900;color:#fff;margin:8px 2px}
+/* Pemutar musik ringkas: hanya kontrol, tanpa tampilan video/gambar */
+.yanx-music{position:fixed;left:14px;bottom:18px;z-index:70;width:auto;max-width:calc(100vw - 28px);padding:9px 11px;border:1px solid #b779ff88;border-radius:14px;background:linear-gradient(145deg,#24104bf2,#090d25f5);box-shadow:0 8px 28px #0009,0 0 18px #a855f744;backdrop-filter:blur(12px)}
+.yanx-music iframe{position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;opacity:0;pointer-events:none;border:0}
+.yanx-music-title{font-size:11px;font-weight:900;color:#fff;margin:0 0 7px;text-align:center}
 .yanx-music-controls{display:flex;gap:7px}
-.yanx-music button{flex:1;border:1px solid #d18aff66;border-radius:9px;padding:9px 7px;background:linear-gradient(110deg,#a83ee8,#7045df);color:#fff;font-weight:850;font-size:11px;cursor:pointer}
+.yanx-music button{min-width:94px;border:1px solid #d18aff66;border-radius:9px;padding:9px 10px;background:linear-gradient(110deg,#a83ee8,#7045df);color:#fff;font-weight:850;font-size:11px;cursor:pointer}
 .yanx-music button:active{transform:scale(.97)}
-.yanx-music-status{display:block;color:#d8c4ff;font-size:10px;margin:7px 2px 0}
-@media(max-width:600px){.yanx-music{left:10px;bottom:12px;width:170px;padding:8px}.yanx-music iframe{height:96px}.yanx-music-title{font-size:11px}.yanx-music button{font-size:10px;padding:8px 4px}}
+.yanx-music-status{display:block;color:#d8c4ff;font-size:10px;margin:6px 2px 0;text-align:center}
+@media(max-width:600px){.yanx-music{left:10px;bottom:12px;padding:8px 9px}.yanx-music-title{font-size:10px}.yanx-music button{min-width:82px;font-size:10px;padding:8px 7px}}
 </style></head>
 <body>
 <header><nav class="wrap"><div class="logo">✦ YANX STORE</div><span class="nav-note">TOP UP GAME • JOKI KONTAK • JAPOST</span></nav></header>
@@ -1653,7 +1653,7 @@ document.getElementById('year').textContent=new Date().getFullYear()
 
 <!-- Pemutar lagu dari YouTube Shorts -->
 <div class="yanx-music" id="yanxMusicPlayer">
-  <div class="yanx-music-title">🎵 MUSIK YANX STORE</div>
+  <div class="yanx-music-title">♫ MUSIK YANX STORE</div>
   <iframe id="yanxMusicFrame" src="https://www.youtube.com/embed/9n2jHehGd6o?enablejsapi=1&playsinline=1&controls=0&rel=0" title="Lagu YANX STORE" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   <div class="yanx-music-controls">
     <button type="button" id="yanxMusicToggle">▶ NYALAKAN</button>
