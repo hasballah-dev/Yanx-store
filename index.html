@@ -1500,7 +1500,7 @@ document.getElementById('jokiCheckoutForm').addEventListener('submit',event=>{
   if(!name||digits.length<8){alert('Isi nama JB dan nomor WhatsApp yang valid.');return;}
   const wa=digits.startsWith('62')?digits:digits.startsWith('0')?'62'+digits.slice(1):'62'+digits;
   const message='Halo Admin YANX STORE, saya ingin melanjutkan pembayaran Joki Kontak.\n\nPaket: '+selectedJoki.menu+'\nHarga: '+selectedJoki.price+'\nNama JB: '+name+'\nNomor WhatsApp: wa.me/'+wa+'\n\n'+jokiFormat()+'\n\nMohon kirim instruksi pembayaran.';
-  window.open('https://wa.me/6285196322613?text='+encodeURIComponent(message),'_blank');
+  window.open('https://wa.me/6281939912434?text='+encodeURIComponent(message),'_blank');
 });
 document.querySelectorAll('.topup').forEach(group => {
   const game = group.dataset.game;
