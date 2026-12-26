@@ -1479,7 +1479,7 @@ document.querySelectorAll('#jokiSection .joki-select').forEach(button => button.
   selectedJoki={menu:parts[0],price:parts[1],isFree:parts[0]==='Joki Free'};
   document.getElementById('jokiCheckoutTitle').textContent=selectedJoki.isFree?'📋 Permintaan Joki Free':'📋 Lengkapi Data';
   document.querySelector('.joki-continue').textContent=selectedJoki.isFree?'Kirim Permintaan ke Admin　→':'Lanjut ke Pembayaran　→';
-  document.getElementById('jokiSummaryName').textContent='JOKI '+selectedJoki.menu.toUpperCase();
+  document.getElementById('jokiSummaryName').textContent=selectedJoki.isFree?'JOKI FREE':'JOKI '+selectedJoki.menu.toUpperCase();
   document.getElementById('jokiSummaryPrice').textContent=selectedJoki.price;
   jokiModal.classList.add('show');jokiModal.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';updateJokiFormat();
