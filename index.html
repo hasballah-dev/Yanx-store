@@ -1711,3 +1711,18 @@ document.getElementById('year').textContent=new Date().getFullYear()
 </script>
 
 </body></html>
+
+/* FIX BANNER: tampilkan gambar asli tanpa lapisan gelap */
+.hero.killua-hero{
+  background-image:url('./yanx-banner.jpg')!important;
+  background-color:transparent!important;
+  background-size:cover!important;
+  background-position:center 38%!important;
+}
+.hero.killua-hero:after{background:none!important}
+@media(max-width:700px){
+  .hero.killua-hero{
+    background-image:url('./yanx-banner.jpg')!important;
+    background-position:center center!important;
+  }
+}
