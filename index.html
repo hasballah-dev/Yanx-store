@@ -1528,7 +1528,7 @@ document.getElementById('jokiCheckoutForm').addEventListener('submit',event=>{
   const wa=digits.startsWith('62')?digits:digits.startsWith('0')?'62'+digits.slice(1):'62'+digits;
   const message=selectedJoki.isFree
     ? jokiFormat()
-    : 'Halo Admin YANX STORE, saya ingin melanjutkan pembayaran Joki Kontak.\\n\\nPaket: '+selectedJoki.menu+'\\nHarga: '+selectedJoki.price+'\\nNama JB: '+name+'\\nNomor WhatsApp: wa.me/'+wa+'\\n\\n'+jokiFormat()+'\\n\\nMohon kirim instruksi pembayaran.';
+    : 'Halo Admin YANX STORE, mau pesan Joki Kontak.\\n\\nPaket: '+selectedJoki.menu+'\\nHarga: '+selectedJoki.price+'\\nNama JB: '+name+'\\nNo WA: wa.me/'+wa;
   const encodedMessage=encodeURIComponent(message);
   const phone='6281939912434';
   document.getElementById('jokiUseWhatsApp').href='intent://send?phone='+phone+'&text='+encodedMessage+'#Intent;scheme=whatsapp;package=com.whatsapp;end';
