@@ -1388,21 +1388,13 @@ body:has(.topup[open])::before{
   <details class="category service-hub" id="jokiSection">
     <summary><div class="category-art logo-art hub-art"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="Logo WhatsApp" loading="lazy"></div><div class="category-label"><span>JOKI KONTAK</span><span>PILIH DURASI ＋</span></div></summary>
     <div class="joki-template">
-      <div class="tag">JOKI FREE / GRATIS</div>
-      <article class="joki-package-card">
-        <b>JOKI KONTAK FREE</b>
-        <p>Layanan joki gratis tanpa biaya. Ketersediaan dan ketentuan layanan dikonfirmasi langsung oleh admin.</p>
-        <ul><li>Biaya layanan Rp0</li><li>Estimasi pengerjaan selama 1 Hari</li><li>Slot terbatas sesuai ketersediaan admin</li></ul>
-        <strong>GRATIS</strong>
-        <div class="joki-format-text" style="margin:12px 0">SV BUYER SULTAN YANX [FREE]</div>
-        <a class="joki-select" style="text-decoration:none" href="https://wa.me/6281939912434?text=Halo%20Admin%2C%20saya%20ingin%20bertanya%20tentang%20JOKI%20FREE%20di%20YANX%20STORE." target="_blank" rel="noopener">CHAT ADMIN JOKI FREE <span>→</span></a>
-      </article>
       <div class="tag">PAKET & HARGA JOKI KONTAK</div>
       <div class="joki-page-heading">
         <h2>HARGA JOKI CONTACT</h2>
         <p>Pilih durasi yang kamu butuhkan</p>
       </div>
       <div class="joki-package-list">
+        <article class="joki-package-card"><b>JOKI KONTAK FREE</b><p>Layanan joki gratis tanpa biaya.</p><ul><li>Biaya layanan Rp0</li><li>Estimasi pengerjaan selama 1 Hari</li><li>Slot terbatas sesuai ketersediaan admin</li></ul><strong>GRATIS</strong><button type="button" class="joki-select" data-value="Joki Free|GRATIS">Pesan Joki Free <span>→</span></button></article>
         <article class="joki-package-card"><b>Joki 1 HARI</b><p>Layanan Push Kontak selama 1 hari.</p><ul><li>Estimasi pengerjaan selama 1 Hari</li><li>Pesan langsung dari website</li><li>Pantau status pesanan</li></ul><strong>Rp1.000</strong><button type="button" class="joki-select" data-value="1 Hari|Rp1.000">Pesan Paket <span>→</span></button></article>
         <article class="joki-package-card"><b>Joki 2 HARI</b><p>Layanan Push Kontak selama 2 hari.</p><ul><li>Estimasi pengerjaan selama 2 Hari</li><li>Pesan langsung dari website</li><li>Pantau status pesanan</li></ul><strong>Rp2.000</strong><button type="button" class="joki-select" data-value="2 Hari|Rp2.000">Pesan Paket <span>→</span></button></article>
         <article class="joki-package-card"><b>Joki 3 HARI</b><p>Layanan Push Kontak selama 3 hari.</p><ul><li>Estimasi pengerjaan selama 3 Hari</li><li>Pesan langsung dari website</li><li>Pantau status pesanan</li></ul><strong>Rp4.000</strong><button type="button" class="joki-select" data-value="3 Hari|Rp4.000">Pesan Paket <span>→</span></button></article>
@@ -1479,12 +1471,14 @@ const jokiFormat = () => {
   const raw = document.getElementById('jokiCheckoutPhone').value.trim();
   const digits = raw.replace(/[^0-9]/g,'');
   const wa = digits ? (digits.startsWith('62') ? digits : digits.startsWith('0') ? '62'+digits.slice(1) : '62'+digits) : '62[Nomor Wa]';
-  return 'SV BUYER SULTAN YANX 🔥\n\nSV ; '+name+'\nwa.me/'+wa+'\n\n#NAMBAH VIEW SW + KONTAK + SELLER + BUYER + DLL 🌟🌈';
+  return 'SV BUYER SULTAN YANX 🔥'+(selectedJoki.isFree?'\n[FREE]':'')+'\n\nSV ; '+name+'\nwa.me/'+wa+'\n\n#NAMBAH VIEW SW + KONTAK + SELLER + BUYER + DLL 🌟🌈';
 };
 const updateJokiFormat = () => { document.getElementById('jokiFormatText').textContent = jokiFormat(); };
 document.querySelectorAll('#jokiSection .joki-select').forEach(button => button.addEventListener('click',()=>{
   const parts=(button.dataset.value||'1 Hari|Rp1.000').split('|');
-  selectedJoki={menu:parts[0],price:parts[1]};
+  selectedJoki={menu:parts[0],price:parts[1],isFree:parts[0]==='Joki Free'};
+  document.getElementById('jokiCheckoutTitle').textContent=selectedJoki.isFree?'📋 Permintaan Joki Free':'📋 Lengkapi Data';
+  document.querySelector('.joki-continue').textContent=selectedJoki.isFree?'Kirim Permintaan ke Admin　→':'Lanjut ke Pembayaran　→';
   document.getElementById('jokiSummaryName').textContent='JOKI '+selectedJoki.menu.toUpperCase();
   document.getElementById('jokiSummaryPrice').textContent=selectedJoki.price;
   jokiModal.classList.add('show');jokiModal.setAttribute('aria-hidden','false');
@@ -1508,7 +1502,9 @@ document.getElementById('jokiCheckoutForm').addEventListener('submit',event=>{
   const digits=raw.replace(/[^0-9]/g,'');
   if(!name||digits.length<8){alert('Isi nama JB dan nomor WhatsApp yang valid.');return;}
   const wa=digits.startsWith('62')?digits:digits.startsWith('0')?'62'+digits.slice(1):'62'+digits;
-  const message='Halo Admin YANX STORE, saya ingin melanjutkan pembayaran Joki Kontak.\n\nPaket: '+selectedJoki.menu+'\nHarga: '+selectedJoki.price+'\nNama JB: '+name+'\nNomor WhatsApp: wa.me/'+wa+'\n\n'+jokiFormat()+'\n\nMohon kirim instruksi pembayaran.';
+  const message=selectedJoki.isFree
+    ? 'Halo Admin YANX STORE, saya ingin mengajukan Joki Kontak Free.\\n\\nNama JB: '+name+'\\nNomor WhatsApp: wa.me/'+wa+'\\n\\n'+jokiFormat()+'\\n\\nMohon konfirmasi ketersediaan Joki Free.'
+    : 'Halo Admin YANX STORE, saya ingin melanjutkan pembayaran Joki Kontak.\\n\\nPaket: '+selectedJoki.menu+'\\nHarga: '+selectedJoki.price+'\\nNama JB: '+name+'\\nNomor WhatsApp: wa.me/'+wa+'\\n\\n'+jokiFormat()+'\\n\\nMohon kirim instruksi pembayaran.';
   window.open('https://wa.me/6281939912434?text='+encodeURIComponent(message),'_blank');
 });
 document.querySelectorAll('.topup').forEach(group => {
